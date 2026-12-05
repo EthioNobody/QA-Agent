@@ -2,9 +2,9 @@
 
 ## What this repo is
 
-Python 3.13 prototype QA pipeline: sends prompts to a local Ollama model (OpenAI-compatible API), validates responses with Pydantic, and writes JSON reports plus a `knowledge/` store. See `README.md` for setup, architecture, schema reference, and troubleshooting.
+Python 3.13 prototype QA pipeline: sends prompts to a local Ollama model (OpenAI-compatible API), validates responses with Pydantic, and writes JSON reports plus a `knowledge/` store. See `README.md` for setup, architecture, schema reference, and troubleshooting, and `current_implementation.md` for the verified implementation snapshot.
 
-- No git repo, no CI, no lint/typecheck/formatter config.
+- Git repo exists (currently on branch `staging`; remote `origin`). `.gitignore` covers Python caches, `.env`, logs, and `reports/`, but those paths were already committed and stay tracked until removed from the index. `knowledge/` is intentionally not ignored. No CI, lint, typecheck, or formatter config.
 - `tests/` is empty; there is no automated test suite.
 
 ## Run

@@ -4,7 +4,7 @@ A local-first, LLM-powered QA pipeline that turns free-text requirements and def
 
 The project uses a locally running [Ollama](https://ollama.com/) model through its OpenAI-compatible API, Pydantic v2 schemas for output contracts, and a file-based `knowledge/` store. It is a prototype: it is intentionally small, synchronous, and easy to inspect.
 
-> **Current status:** the analysis, test-case, and bug stages work. `app.py` does not complete end-to-end because the regression stage passes a Pydantic model into `json.dumps`. See [Known issues](#known-issues).
+> **Current status:** the analysis, test-case, and bug stages work. `app.py` does not complete end-to-end because the regression stage passes a Pydantic model into `json.dumps`. See [Known issues](#known-issues) and [`current_implementation.md`](current_implementation.md) for the detailed verified snapshot.
 
 ---
 
