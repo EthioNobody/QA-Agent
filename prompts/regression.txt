@@ -1,0 +1,33 @@
+Generate a regression test suite.
+
+Analyze:
+
+- Root cause
+- Affected modules
+- Related workflows
+- Downstream impacts
+- Similar defect patterns
+- Hierarchy implications
+- Data integrity implications
+
+Return ONLY valid JSON.
+
+{
+  "bug_id": "",
+  "risk_areas": [],
+  "affected_modules": [],
+  "related_bug_patterns": [],
+  "regression_tests": [
+    {
+      "title": "",
+      "priority": "",
+      "reason": ""
+    }
+  ]
+}
+
+Focus on preventing recurrence of the defect.
+
+Bug Report:
+
+{bug}

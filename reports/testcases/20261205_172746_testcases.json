@@ -1,0 +1,197 @@
+{
+  "suite_id": "TS-1EB652E5",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of sector and subsector with valid data",
+      "preconditions": [
+        "Admin user is logged in",
+        "No existing sectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Create sector with name 'Energy' and status 'Active'",
+        "Create subsector under 'Energy' with name 'Renewables' and status 'Active'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' is created successfully",
+        "Subsector 'Renewables' is created under 'Energy' with correct status"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Under Inactive Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify subsector creation fails when parent sector is inactive",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with status 'Inactive'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create subsector under 'Energy' with name 'Fossil Fuels'"
+      ],
+      "expected_results": [
+        "System prevents subsector creation",
+        "Error message: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Delete Active Sector with Subsectors",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify deletion of sector with active subsectors is blocked",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with active subsector 'Renewables'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to delete sector 'Energy'"
+      ],
+      "expected_results": [
+        "System blocks deletion",
+        "Error message: 'Cannot delete sector with active subsectors'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Cascading Deactivation of Parent Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors inherit deactivation status from parent",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with active subsector 'Renewables'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Deactivate sector 'Energy'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' is deactivated",
+        "Subsector 'Renewables' status is automatically set to 'Inactive'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Max Subsector Limit Enforcement",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify subsector creation fails when reaching maximum allowed per sector",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with 10 subsectors (max limit 10)"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create 11th subsector under 'Energy'"
+      ],
+      "expected_results": [
+        "System prevents subsector creation",
+        "Error message: 'Maximum subsectors per sector reached'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Admin Permissions for Sector Management",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify non-admin users cannot create sectors",
+      "preconditions": [
+        "Non-admin user is logged in",
+        "No existing sectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create sector with name 'Test'"
+      ],
+      "expected_results": [
+        "System denies access",
+        "Error message: 'Permission denied'"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Screen Reader Announces Validation Errors",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify screen reader announces errors during subsector creation",
+      "preconditions": [
+        "Screen reader is enabled",
+        "Admin user is logged in",
+        "Sector 'Energy' exists with status 'Inactive'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create subsector under 'Energy'"
+      ],
+      "expected_results": [
+        "Screen reader announces: 'Error: Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Orphan Subsector Prevention",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify system prevents orphaned subsectors",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with subsector 'Renewables'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Delete sector 'Energy'"
+      ],
+      "expected_results": [
+        "System prevents deletion",
+        "Error message: 'Cannot delete parent sector with existing subsectors'"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Concurrent Status Update Conflict",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify status update conflict handling",
+      "preconditions": [
+        "Two admin users logged in",
+        "Sector 'Energy' exists with status 'Active'"
+      ],
+      "steps": [
+        "User 1: Navigate to Sector Management, attempt to deactivate 'Energy'",
+        "User 2: Navigate to Sector Management, attempt to activate 'Energy' simultaneously"
+      ],
+      "expected_results": [
+        "System resolves conflict with last-write-wins or error handling",
+        "Audit log records conflicting updates"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Cascading Activation of Parent Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors inherit activation status from parent",
+      "preconditions": [
+        "Admin user is logged in",
+        "Sector 'Energy' exists with inactive subsector 'Renewables'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Activate sector 'Energy'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' is activated",
+        "Subsector 'Renewables' status is automatically set to 'Active'"
+      ]
+    }
+  ]
+}

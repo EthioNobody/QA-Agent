@@ -1,0 +1,37 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "Is there a limit to the number of subsectors per sector?",
+    "How does the status of a parent sector affect its subsectors? (e.g., does inactive parent cascade to children?)"
+  ],
+  "assumptions": [
+    "Referential integrity is enforced between sectors and subsectors",
+    "Status inheritance rules are defined by business logic",
+    "Admin has full CRUD permissions for sectors and subsectors"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation rules",
+    "Orphan prevention mechanisms",
+    "Status propagation behavior when parent is modified"
+  ],
+  "risks": [
+    {
+      "description": "Potential data inconsistency if parent-child status inheritance is not properly enforced",
+      "severity": "Medium"
+    },
+    {
+      "description": "Risk of orphaned subsectors if parent sector deletion is not properly validated",
+      "severity": "Low"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status relationships)",
+    "Data integrity (referential integrity, orphan prevention)",
+    "Business rules (status propagation logic)",
+    "Security (admin permissions for sector/subsector management)",
+    "Concurrency (simultaneous edits to parent/child statuses)",
+    "API behavior (create/update status endpoints)"
+  ],
+  "testability_score": 75,
+  "overall_risk": "Medium"
+}

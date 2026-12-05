@@ -1,0 +1,37 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "Are there restrictions on the maximum number of subsectors per sector?",
+    "What happens when attempting to create a subsector under an inactive sector?"
+  ],
+  "assumptions": [
+    "Referential integrity is enforced between sectors and subsectors",
+    "Status changes propagate through parent-child relationships",
+    "Federal admin role is properly scoped to prevent unauthorized modifications"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior definition",
+    "Orphan record handling when parent sector is deleted",
+    "Concurrency handling for simultaneous status changes"
+  ],
+  "risks": [
+    {
+      "description": "Potential for inconsistent status propagation between sectors and subsectors",
+      "severity": "Medium"
+    },
+    {
+      "description": "Risk of orphaned records if parent sector deletion is not properly handled",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status consistency)",
+    "Data integrity (referential integrity, orphan prevention)",
+    "Security testing (authorization for federal admin actions)",
+    "Concurrency testing (simultaneous status changes)",
+    "Boundary testing (maximum subsector limits)",
+    "Error handling (invalid status transitions)"
+  ],
+  "testability_score": 75,
+  "overall_risk": "Medium"
+}

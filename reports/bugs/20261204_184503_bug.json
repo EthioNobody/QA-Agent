@@ -1,0 +1,30 @@
+{
+  "bug_id": "BUG-FCB27E06",
+  "bug_type": "Business Rule",
+  "title": "Active Subsector Created Under Inactive Sector",
+  "module": "Subsector Management",
+  "severity": "High",
+  "priority": "High",
+  "summary": "System allows creation of active subsectors under inactive parent sectors, violating hierarchical integrity rules.",
+  "preconditions": [
+    "Federal admin user is authenticated and authorized",
+    "Parent sector is marked as inactive"
+  ],
+  "steps_to_reproduce": [
+    "Log in as federal admin user",
+    "Navigate to sector management interface",
+    "Select an inactive sector",
+    "Attempt to create a new active subsector under it"
+  ],
+  "expected_result": "System should prevent creation of active subsectors under inactive parent sectors",
+  "actual_result": "Subsector created successfully despite parent sector being inactive",
+  "root_cause_hypothesis": [
+    "Missing validation logic for parent sector status during subsector creation",
+    "Business rule enforcement for hierarchical integrity is incomplete"
+  ],
+  "affected_areas": [
+    "Data integrity",
+    "Hierarchical relationships",
+    "Business rule enforcement"
+  ]
+}

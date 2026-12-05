@@ -1,0 +1,243 @@
+{
+  "suite_id": "TS-E6CC3CD4",
+  "feature_name": "Sector and Subsector Status Management",
+  "test_cases": [
+    {
+      "id": "TC_001",
+      "title": "Activate Sector and Verify Subsector Status Inheritance",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify that activating a sector automatically activates its subsectors",
+      "preconditions": [
+        "Sector exists with subsectors",
+        "Sector is inactive"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Select the inactive sector",
+        "Activate the sector"
+      ],
+      "expected_results": [
+        "All subsectors of the sector are activated"
+      ]
+    },
+    {
+      "id": "TC_002",
+      "title": "Deactivate Sector and Verify Subsector Status Deactivation",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify that deactivating a sector automatically deactivates its subsectors",
+      "preconditions": [
+        "Sector exists with subsectors",
+        "Sector is active"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Select the active sector",
+        "Deactivate the sector"
+      ],
+      "expected_results": [
+        "All subsectors of the sector are deactivated"
+      ]
+    },
+    {
+      "id": "TC_003",
+      "title": "Create Subsector Under Active Sector",
+      "type": "Positive",
+      "priority": "Medium",
+      "description": "Verify subsector creation under an active sector",
+      "preconditions": [
+        "Sector exists and is active"
+      ],
+      "steps": [
+        "Navigate to subsector creation form",
+        "Select the active sector",
+        "Submit the subsector creation"
+      ],
+      "expected_results": [
+        "Subsector is successfully created and associated with the sector"
+      ]
+    },
+    {
+      "id": "TC_004",
+      "title": "Reject Subsector Creation Under Inactive Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify subsector creation is denied when parent sector is inactive",
+      "preconditions": [
+        "Sector exists and is inactive"
+      ],
+      "steps": [
+        "Navigate to subsector creation form",
+        "Select the inactive sector",
+        "Submit the subsector creation"
+      ],
+      "expected_results": [
+        "System displays error message: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC_005",
+      "title": "Prevent Deactivation of Sector With Active Subsectors",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify deactivation is blocked for a sector with active subsectors",
+      "preconditions": [
+        "Sector exists with active subsectors",
+        "Sector is active"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Select the active sector",
+        "Attempt to deactivate the sector"
+      ],
+      "expected_results": [
+        "System displays error message: 'Cannot deactivate sector with active subsectors'"
+      ]
+    },
+    {
+      "id": "TC_006",
+      "title": "Prevent Duplicate Subsector Creation",
+      "type": "Negative",
+      "priority": "Medium",
+      "description": "Verify duplicate subsector creation is denied",
+      "preconditions": [
+        "Sector exists with a subsector having the same name"
+      ],
+      "steps": [
+        "Navigate to subsector creation form",
+        "Select the sector",
+        "Submit duplicate subsector name"
+      ],
+      "expected_results": [
+        "System displays error message: 'Subsector name already exists'"
+      ]
+    },
+    {
+      "id": "TC_007",
+      "title": "Test Maximum Subsector Limit",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify subsector creation fails when exceeding the maximum allowed",
+      "preconditions": [
+        "Sector exists with subsectors",
+        "Maximum subsector limit is defined (e.g., 10)"
+      ],
+      "steps": [
+        "Navigate to subsector creation form",
+        "Select the sector",
+        "Create subsectors until reaching the limit",
+        "Attempt to create one more subsector"
+      ],
+      "expected_results": [
+        "System displays error message: 'Maximum subsector limit reached'"
+      ]
+    },
+    {
+      "id": "TC_008",
+      "title": "Verify Admin Permissions for Status Changes",
+      "type": "Security",
+      "priority": "High",
+      "description": "Ensure only admins can modify sector/subsector statuses",
+      "preconditions": [
+        "Non-admin user is logged in"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Attempt to change sector status"
+      ],
+      "expected_results": [
+        "System displays error message: 'Insufficient permissions'"
+      ]
+    },
+    {
+      "id": "TC_009",
+      "title": "Check Screen Reader Compatibility for Status Management",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify status management UI is accessible via screen readers",
+      "preconditions": [
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Interact with status toggle controls"
+      ],
+      "expected_results": [
+        "Screen reader announces status changes and options accurately"
+      ]
+    },
+    {
+      "id": "TC_010",
+      "title": "Prevent Subsector Creation Under Inactive Parent",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsector creation is denied under inactive parent",
+      "preconditions": [
+        "Sector exists and is inactive"
+      ],
+      "steps": [
+        "Navigate to subsector creation form",
+        "Select the inactive sector",
+        "Submit the subsector creation"
+      ],
+      "expected_results": [
+        "System displays error message: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC_011",
+      "title": "Verify Orphan Record Prevention",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Ensure deletion of parent sector prevents orphaned subsectors",
+      "preconditions": [
+        "Sector exists with subsectors"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Delete the sector",
+        "Check subsector status"
+      ],
+      "expected_results": [
+        "Subsectors are marked as orphans and cannot be edited"
+      ]
+    },
+    {
+      "id": "TC_012",
+      "title": "Validate Cascading Activation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify activation propagates to all subsectors",
+      "preconditions": [
+        "Sector exists with subsectors",
+        "Sector is inactive"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Activate the sector"
+      ],
+      "expected_results": [
+        "All subsectors are automatically activated"
+      ]
+    },
+    {
+      "id": "TC_013",
+      "title": "Validate Cascading Deactivation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify deactivation propagates to all subsectors",
+      "preconditions": [
+        "Sector exists with subsectors",
+        "Sector is active"
+      ],
+      "steps": [
+        "Navigate to sector management interface",
+        "Deactivate the sector"
+      ],
+      "expected_results": [
+        "All subsectors are automatically deactivated"
+      ]
+    }
+  ]
+}

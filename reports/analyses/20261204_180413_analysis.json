@@ -1,0 +1,42 @@
+{
+  "feature_name": "Sector and Subsector Status Management",
+  "ambiguities": [
+    "Is the hierarchy limited to one level (sector-subsector) or can subsectors have their own subsectors?",
+    "How does the Active/Inactive status of a parent sector affect existing child subsectors?",
+    "What happens when a sector is deleted\u2014does it cascade to subsectors?"
+  ],
+  "assumptions": [
+    "A sector can have multiple subsectors",
+    "Status changes are applied immediately without delays",
+    "Administrators have full permissions to modify statuses",
+    "Inactive status hides data from reports/views but preserves records"
+  ],
+  "missing_requirements": [
+    "Definition of 'Active/Inactive' business rules (e.g., does Inactive prevent data access or just hide it?)",
+    "Cascading behavior for status changes (e.g., when a parent is deactivated, do children inherit this status?)",
+    "Data retention policy for inactive entities",
+    "Audit logging requirements for status changes"
+  ],
+  "risks": [
+    {
+      "description": "Ambiguous status inheritance rules could lead to inconsistent data visibility",
+      "severity": "Medium"
+    },
+    {
+      "description": "Missing cascading deletion rules may create orphaned subsectors",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Parent/child status inheritance validation",
+    "Cascading activation/deactivation workflows",
+    "Status toggle validation for inactive parents",
+    "Subsector creation under inactive sectors",
+    "Data visibility checks for inactive entities",
+    "Audit log verification for status changes",
+    "Concurrency testing for simultaneous status updates",
+    "Accessibility testing for status indicators (e.g., screen reader compatibility)"
+  ],
+  "testability_score": 65,
+  "overall_risk": "Medium"
+}

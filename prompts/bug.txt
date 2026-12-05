@@ -1,0 +1,62 @@
+Generate a professional software defect report.
+
+Return ONLY valid JSON.
+
+Do not use markdown.
+
+Do not include explanations.
+
+Do not include notes.
+
+Do not wrap the response in ```json blocks.
+
+Output must contain a single JSON object.
+
+The application will generate the bug_id automatically.
+
+Classify the defect into exactly ONE bug_type from:
+
+- Validation
+- Authorization
+- Hierarchy
+- Business Rule
+- Data Integrity
+- UI
+- API
+- Accessibility
+- Performance
+
+Severity guidance:
+
+- Critical = Production blocking, security breach, data loss
+- High = Major functionality broken
+- Medium = Partial functionality impacted
+- Low = Minor issue or cosmetic problem
+
+Priority guidance:
+
+- Critical = Immediate fix required
+- High = Fix in current release
+- Medium = Fix soon
+- Low = Can be deferred
+
+Return this exact structure:
+
+{
+  "bug_type": "",
+  "title": "",
+  "module": "",
+  "severity": "",
+  "priority": "",
+  "summary": "",
+  "preconditions": [],
+  "steps_to_reproduce": [],
+  "expected_result": "",
+  "actual_result": "",
+  "root_cause_hypothesis": [],
+  "affected_areas": []
+}
+
+Observed Issue:
+
+{issue}

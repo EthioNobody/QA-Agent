@@ -1,0 +1,41 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "Is status propagation (activation/deactivation) automatic or manual for subsectors?",
+    "What happens to subsectors when their parent sector is deleted?"
+  ],
+  "assumptions": [
+    "Federal admin has appropriate authorization for sector/subsector operations",
+    "Status changes follow defined business rules",
+    "Referential integrity is enforced by the system"
+  ],
+  "missing_requirements": [
+    "Cascading status propagation rules",
+    "Concurrency handling for simultaneous status changes",
+    "Audit logging for sector/subsector modifications"
+  ],
+  "risks": [
+    {
+      "description": "Orphaned subsectors if parent sector is deleted without proper cleanup",
+      "severity": "High"
+    },
+    {
+      "description": "Inconsistent status states (e.g. active subsector under inactive parent)",
+      "severity": "High"
+    },
+    {
+      "description": "Data integrity issues during cascading activation/deactivation",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status combinations)",
+    "Cascading activation/deactivation workflows",
+    "Referential integrity enforcement",
+    "Concurrency testing for status changes",
+    "Authorization checks for admin operations",
+    "Data persistence verification"
+  ],
+  "testability_score": 85,
+  "overall_risk": "High"
+}

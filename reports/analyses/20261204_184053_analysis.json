@@ -1,0 +1,38 @@
+{
+  "feature_name": "Sector and Subsector Status Management",
+  "ambiguities": [
+    "Is the hierarchy limited to one level (sector-subsector) or can subsectors have their own subsectors?",
+    "How does the Active/Inactive status of a parent sector affect existing child subsectors? (e.g., does it cascade?)"
+  ],
+  "assumptions": [
+    "A sector can have multiple subsectors",
+    "Status changes are explicitly set by the admin rather than inherited",
+    "There is no limit to the depth of the hierarchical structure"
+  ],
+  "missing_requirements": [
+    "Behavior when a sector is deleted (e.g., cascading deletion of subsectors)",
+    "Impact of status changes on related entities (e.g., reports, permissions)",
+    "Validation rules for creating subsectors (e.g., duplicate names, parent constraints)"
+  ],
+  "risks": [
+    {
+      "description": "Ambiguity in status inheritance could lead to inconsistent data states",
+      "severity": "Low"
+    },
+    {
+      "description": "Missing requirements for cascading operations may result in data integrity issues",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Parent/child status propagation (Active/Inactive)",
+    "Validation of subsector creation under inactive sectors",
+    "Cascading deactivation/activation behavior",
+    "Referential integrity when parents are deleted",
+    "Error handling for invalid status transitions",
+    "Audit logging for status changes",
+    "Concurrency testing for simultaneous status updates"
+  ],
+  "testability_score": 65,
+  "overall_risk": "Medium"
+}

@@ -1,0 +1,200 @@
+{
+  "suite_id": "TS-03F9B850",
+  "feature_name": "Sector and Subsector Status Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Activate Valid Sector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify activation of a sector with no subsectors",
+      "preconditions": [
+        "Sector 'Energy' exists with status 'Inactive'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Select 'Energy' sector",
+        "Set status to 'Active'",
+        "Save changes"
+      ],
+      "expected_results": [
+        "Sector 'Energy' status updates to 'Active'",
+        "Audit log entry for status change is recorded"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Deactivate Valid Sector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify deactivation of a sector with no subsectors",
+      "preconditions": [
+        "Sector 'Energy' exists with status 'Active'"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Select 'Energy' sector",
+        "Set status to 'Inactive'",
+        "Save changes"
+      ],
+      "expected_results": [
+        "Sector 'Energy' status updates to 'Inactive'",
+        "Audit log entry for status change is recorded"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Create Subsector Under Active Sector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify subsector creation under active parent",
+      "preconditions": [
+        "Sector 'Energy' is active",
+        "User has create permissions"
+      ],
+      "steps": [
+        "Navigate to Subsector Management",
+        "Select 'Energy' sector",
+        "Create new subsector 'Renewables'",
+        "Save changes"
+      ],
+      "expected_results": [
+        "Subsector 'Renewables' is created under 'Energy'",
+        "Status of 'Renewables' defaults to 'Active'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Create Subsector Under Inactive Sector",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify subsector creation restriction under inactive parent",
+      "preconditions": [
+        "Sector 'Energy' is inactive",
+        "User has create permissions"
+      ],
+      "steps": [
+        "Navigate to Subsector Management",
+        "Select 'Energy' sector",
+        "Attempt to create subsector 'Renewables'"
+      ],
+      "expected_results": [
+        "System prevents subsector creation",
+        "Error message: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Cascading Deactivation",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify subsectors are deactivated when parent is deactivated",
+      "preconditions": [
+        "Sector 'Energy' is active",
+        "Subsector 'Renewables' exists under 'Energy'"
+      ],
+      "steps": [
+        "Deactivate 'Energy' sector",
+        "Verify status of 'Renewables'"
+      ],
+      "expected_results": [
+        "Subsector 'Renewables' status updates to 'Inactive'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Cascading Activation",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify subsectors are activated when parent is activated",
+      "preconditions": [
+        "Sector 'Energy' is inactive",
+        "Subsector 'Renewables' exists under 'Energy'"
+      ],
+      "steps": [
+        "Activate 'Energy' sector",
+        "Verify status of 'Renewables'"
+      ],
+      "expected_results": [
+        "Subsector 'Renewables' status updates to 'Active'"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Delete Parent Sector",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify prevention of parent deletion when subsectors exist",
+      "preconditions": [
+        "Sector 'Energy' has subsectors",
+        "User has delete permissions"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Select 'Energy' sector",
+        "Attempt to delete sector"
+      ],
+      "expected_results": [
+        "System prevents deletion",
+        "Error message: 'Cannot delete sector with existing subsectors'"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Status Change Conflict",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify unauthorized status change attempts",
+      "preconditions": [
+        "User lacks admin permissions",
+        "Sector 'Energy' exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to change status of 'Energy'"
+      ],
+      "expected_results": [
+        "System denies access",
+        "Error message: 'Insufficient permissions'"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Accessibility - Screen Reader Support",
+      "type": "Accessibility",
+      "priority": "High",
+      "description": "Verify status toggle is accessible via screen reader",
+      "preconditions": [
+        "Screen reader is active",
+        "Sector 'Energy' exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Focus on 'Energy' status toggle",
+        "Activate screen reader"
+      ],
+      "expected_results": [
+        "Screen reader announces status change options",
+        "User can toggle status via keyboard"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Concurrency Conflict",
+      "type": "Concurrency",
+      "priority": "High",
+      "description": "Verify status update conflict resolution",
+      "preconditions": [
+        "Two users access same sector simultaneously"
+      ],
+      "steps": [
+        "User A activates sector 'Energy'",
+        "User B attempts to deactivate same sector"
+      ],
+      "expected_results": [
+        "System logs conflict",
+        "Final status reflects last successful update"
+      ]
+    }
+  ]
+}
