@@ -1,0 +1,54 @@
+{
+  "regression_id": "REG-82D82286",
+  "bug_id": "BUG-FE775A9D",
+  "risk_areas": [
+    "Hierarchy validation logic in Subsector Management API",
+    "Status propagation mechanisms for parent-child relationships",
+    "Data integrity checks during hierarchical entity creation",
+    "Authorization validation for administrative hierarchy modifications"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Data Integrity",
+    "Workflow Validation"
+  ],
+  "related_bug_patterns": [
+    "BUG-1F23E9BC",
+    "Repeated violation of hierarchy integrity rules for parent-child status relationships",
+    "Persistent failure to enforce status propagation constraints in API endpoints",
+    "Recurrence of missing validation checks for parent entity status"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Active Subsector Creation Under Inactive Sector",
+      "priority": "High",
+      "reason": "Directly addresses hierarchy integrity violation identified in BUG-FE775A9D"
+    },
+    {
+      "title": "Validate Status Propagation on Parent Sector Activation",
+      "priority": "High",
+      "reason": "Tests status inheritance logic from BUG-FE775A9D root cause hypothesis"
+    },
+    {
+      "title": "Check Subsector Creation Restrictions with Inactive Parent",
+      "priority": "High",
+      "reason": "Verifies hierarchy validation rules from recurring pattern: missing parent status checks"
+    },
+    {
+      "title": "Concurrent Status Change Impact on Existing Subsectors",
+      "priority": "Medium",
+      "reason": "Evaluates concurrency handling for parent-child status relationships"
+    },
+    {
+      "title": "Validate Orphan Record Prevention on Parent Sector Deletion",
+      "priority": "High",
+      "reason": "Tests orphan prevention mechanism related to BUG-FE775A9D"
+    },
+    {
+      "title": "Authorization Check for Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Verifies access control for administrative hierarchy modifications"
+    }
+  ]
+}

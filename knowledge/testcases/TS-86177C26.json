@@ -1,0 +1,191 @@
+{
+  "suite_id": "TS-86177C26",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector Relationship",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of a sector and its subsector with proper hierarchy",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "No existing sectors or subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Create a new sector with valid name and description",
+        "Create a subsector under the newly created sector"
+      ],
+      "expected_results": [
+        "Sector is created successfully",
+        "Subsector is created under the sector with correct parent-child relationship",
+        "Hierarchy is visually represented in the UI"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Under Non-Existent Sector",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify error when attempting to create subsector without parent sector",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "No existing sectors"
+      ],
+      "steps": [
+        "Navigate to Subsector Management UI",
+        "Attempt to create subsector without selecting a parent sector"
+      ],
+      "expected_results": [
+        "System displays error message: 'Parent sector must exist'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Create Maximum Subsectors Per Sector",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify subsector creation limit enforcement",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "System allows maximum 10 subsectors per sector"
+      ],
+      "steps": [
+        "Create a sector",
+        "Create 10 subsectors under the sector",
+        "Attempt to create 11th subsector"
+      ],
+      "expected_results": [
+        "First 10 subsectors are created successfully",
+        "11th subsector creation fails with error: 'Maximum subsectors limit reached'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Non-Admin User Attempt to Create Sector",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for sector creation",
+      "preconditions": [
+        "User is logged in as regular user",
+        "No existing sectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create a new sector"
+      ],
+      "expected_results": [
+        "System denies access with message: 'Permission denied'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Screen Reader Accessibility for Hierarchy",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify screen reader compatibility with hierarchical data",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Use screen reader to traverse sector and subsector hierarchy"
+      ],
+      "expected_results": [
+        "Screen reader announces all sector/subsector relationships",
+        "Labels and navigation are accessible"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Create Subsector Under Inactive Parent Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsector creation restrictions under inactive parent",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector exists in inactive state"
+      ],
+      "steps": [
+        "Attempt to create subsector under inactive parent sector"
+      ],
+      "expected_results": [
+        "System displays error: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Validate Duplicate Sector Names",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify duplicate sector name prevention",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Existing sector with name 'Energy'"
+      ],
+      "steps": [
+        "Attempt to create new sector with name 'Energy'"
+      ],
+      "expected_results": [
+        "System displays error: 'Sector name must be unique'"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Concurrent Subsector Creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify concurrent subsector creation handling",
+      "preconditions": [
+        "Two users logged in as federal admins",
+        "Same parent sector exists for both"
+      ],
+      "steps": [
+        "User 1 creates subsector 'A'",
+        "User 2 creates subsector 'B' simultaneously"
+      ],
+      "expected_results": [
+        "Both subsectors are created successfully without conflicts"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Subsector Status Inheritance on Parent Activation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify status propagation when parent sector is activated",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector is inactive",
+        "Subsector exists under inactive parent"
+      ],
+      "steps": [
+        "Activate parent sector",
+        "Check subsector status"
+      ],
+      "expected_results": [
+        "Subsector status updates to 'Active' automatically"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Orphaned Subsector Detection",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify orphaned subsector detection when parent is deleted",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Sector with subsector exists"
+      ],
+      "steps": [
+        "Delete parent sector",
+        "Check subsector status"
+      ],
+      "expected_results": [
+        "Subsector is marked as 'Orphaned' with warning message"
+      ]
+    }
+  ]
+}

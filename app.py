@@ -6,12 +6,20 @@ from agents.testcase_agent import (
     generate
 )
 
+from agents.bug_agent import (
+    create_bug
+)
+
+from agents.knowledge_agent import (
+    find_related_knowledge
+)
+
 from agents.regression_agent import (
     generate_regression
 )
 
-from agents.bug_agent import (
-    create_bug
+from agents.search_agent import (
+    search_knowledge
 )
 
 from services.report_service import (
@@ -20,19 +28,25 @@ from services.report_service import (
 )
 
 
-# ===================================
-# STEP 1: REQUIREMENT
-# ===================================
+# ==========================================
+# REQUIREMENT
+# ==========================================
 
 requirement = """
-Federal admin can create subsectors under sectors.
-A subsector can be marked Active or Inactive.
-A sector can also be Active or Inactive.
+Federal admins can create sectors and subsectors.
+
+Each sector can be Active or Inactive.
+
+Each subsector belongs to exactly one sector.
+
+Subsectors should follow hierarchy rules and
+must not violate parent-child integrity.
 """
 
-# ===================================
-# STEP 2: REQUIREMENT ANALYSIS
-# ===================================
+
+# ==========================================
+# REQUIREMENT ANALYSIS
+# ==========================================
 
 analysis = analyze(
     requirement
@@ -57,9 +71,9 @@ save_json(
 )
 
 
-# ===================================
-# STEP 3: GENERATE TEST CASES
-# ===================================
+# ==========================================
+# TEST CASE GENERATION
+# ==========================================
 
 tests = generate(
     analysis.model_dump()
@@ -83,9 +97,10 @@ save_json(
     f"knowledge/testcases/{tests.suite_id}.json"
 )
 
-# ===================================
-# STEP 4: SIMULATED FAILURE
-# ===================================
+
+# ==========================================
+# BUG SIMULATION
+# ==========================================
 
 bug_data = """
 Module: Subsector Management
@@ -103,9 +118,10 @@ Severity:
 High
 """
 
-# ===================================
-# STEP 5: GENERATE BUG REPORT
-# ===================================
+
+# ==========================================
+# BUG REPORT
+# ==========================================
 
 bug = create_bug(
     bug_data
@@ -129,32 +145,79 @@ save_json(
     f"knowledge/bugs/{bug.bug_id}.json"
 )
 
-# ===================================
-# STEP 6: GENERATE REGRESSION TESTS
-# ===================================
 
-regression_suite = generate_regression(
-    bug
+# ==========================================
+# KNOWLEDGE RETRIEVAL
+# ==========================================
+
+knowledge = find_related_knowledge(
+    bug.model_dump()
 )
 
-print("\n=== REGRESSION TESTS ===\n")
+print(
+    f"\nHistorical occurrences: "
+    f"{knowledge.occurrence_count}\n"
+)
+
+print("\n=== KNOWLEDGE INSIGHT ===\n")
 
 print(
-    regression_suite.model_dump_json(
+    knowledge.model_dump_json(
+        indent=2
+    )
+)
+
+# Optional persistence
+
+save_json(
+    knowledge.model_dump(),
+    f"reports/knowledge/{timestamp()}_insight.json"
+)
+
+
+# ==========================================
+# REGRESSION GENERATION
+# ==========================================
+
+regression = generate_regression(
+    bug=bug.model_dump(),
+    knowledge=knowledge.model_dump()
+)
+
+print("\n=== REGRESSION SUITE ===\n")
+
+print(
+    regression.model_dump_json(
         indent=2
     )
 )
 
 save_json(
-    regression_suite.model_dump(),
+    regression.model_dump(),
     f"reports/regressions/{timestamp()}_regression.json"
 )
 
 save_json(
-    regression_suite.model_dump(),
-    f"knowledge/regressions/REG-{regression_suite.regression_id}.json"
+    regression.model_dump(),
+    f"knowledge/regressions/{regression.regression_id}.json"
 )
 
+results = search_knowledge(
+    "Hierarchy"
+)
+
+print(
+    "\n=== SEARCH RESULTS ===\n"
+)
+
+print(
+    results.model_dump_json(
+        indent=2
+    )
+)
+
+# ==========================================
+# COMPLETE
+# ==========================================
+
 print("\n=== QA PIPELINE COMPLETE ===")
-
-

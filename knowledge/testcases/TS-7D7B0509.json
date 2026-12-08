@@ -1,0 +1,163 @@
+{
+  "suite_id": "TS-7D7B0509",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of sector and subsector with valid data",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "No existing sectors with same name"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Create new sector with valid name and description",
+        "Create new subsector under the sector with valid name and description"
+      ],
+      "expected_results": [
+        "Sector is created successfully",
+        "Subsector is created successfully",
+        "Subsector inherits parent sector status (active)"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Under Inactive Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents subsector creation under inactive parent",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector exists in inactive state"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create subsector under inactive parent sector"
+      ],
+      "expected_results": [
+        "System displays error message 'Parent sector must be active'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Deactivate Parent Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify status propagation when parent sector is deactivated",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Sector with active subsectors exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Deactivate parent sector",
+        "Verify subsector status"
+      ],
+      "expected_results": [
+        "Parent sector status changes to inactive",
+        "All subsectors are automatically deactivated"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Concurrent Sector Creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify system handles concurrent sector creation",
+      "preconditions": [
+        "Two users logged in as federal admins",
+        "No existing sectors with same name"
+      ],
+      "steps": [
+        "User 1 creates sector 'Test Sector 1'",
+        "User 2 creates sector 'Test Sector 1' simultaneously"
+      ],
+      "expected_results": [
+        "User 1 receives confirmation of successful creation",
+        "User 2 receives error 'Sector name already exists'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Accessibility - Screen Reader Support",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify UI is accessible to screen readers",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Screen reader is enabled"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Use screen reader to interact with sector creation form"
+      ],
+      "expected_results": [
+        "Screen reader announces all form fields and labels",
+        "Error messages are properly announced"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Delete Parent Sector with Active Subsectors",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents deletion of parent with active subsectors",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Sector with active subsectors exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to delete parent sector"
+      ],
+      "expected_results": [
+        "System displays error 'Cannot delete parent sector with active subsectors'",
+        "Parent sector remains active"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Validate Subsector Status Inheritance",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsector status inheritance rules",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Sector with active subsectors exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Activate parent sector",
+        "Deactivate parent sector",
+        "Verify subsector status changes"
+      ],
+      "expected_results": [
+        "Subsectors maintain status when parent is active",
+        "Subsectors update status when parent is deactivated"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Create Subsector with Invalid Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents subsector creation with invalid parent",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Non-existent parent sector exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create subsector with invalid parent"
+      ],
+      "expected_results": [
+        "System displays error 'Parent sector does not exist'",
+        "Subsector is not created"
+      ]
+    }
+  ]
+}

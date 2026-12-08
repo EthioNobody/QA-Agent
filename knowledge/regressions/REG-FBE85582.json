@@ -1,0 +1,66 @@
+{
+  "regression_id": "REG-FBE85582",
+  "bug_id": "BUG-1F23E9BC",
+  "risk_areas": [
+    "Hierarchy Integrity",
+    "Data Integrity",
+    "API Behavior",
+    "Status Propagation"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Data Integrity",
+    "Hierarchy Validation"
+  ],
+  "related_bug_patterns": [
+    "BUG-1F23E9BC",
+    "BUG-5C37AB36",
+    "BUG-6A1EFC95",
+    "BUG-772AB57B",
+    "BUG-7EBE890D",
+    "BUG-B4CB9540"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Active Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Validate parent sector status during subsector creation to prevent hierarchy violations"
+    },
+    {
+      "title": "Cascading Deactivation of Subsectors",
+      "priority": "High",
+      "reason": "Verify status propagation logic properly deactivates child records when parent is deactivated"
+    },
+    {
+      "title": "Orphan Record Prevention for Inactive Parents",
+      "priority": "High",
+      "reason": "Ensure system blocks subsector creation when parent sector is inactive"
+    },
+    {
+      "title": "Cascading Activation of Subsectors",
+      "priority": "High",
+      "reason": "Validate status propagation logic activates child records when parent is activated"
+    },
+    {
+      "title": "Hierarchy Constraint Enforcement in API",
+      "priority": "High",
+      "reason": "Test API endpoint validation to prevent invalid parent-child status relationships"
+    },
+    {
+      "title": "Database Constraint Enforcement for Parent-Child Relationships",
+      "priority": "High",
+      "reason": "Verify database-level referential integrity prevents invalid hierarchy states"
+    },
+    {
+      "title": "Status Propagation Validation for Nested Hierarchies",
+      "priority": "Medium",
+      "reason": "Ensure status changes propagate correctly through multi-level parent-child relationships"
+    },
+    {
+      "title": "Inactive Parent with Active Children - Data Integrity Check",
+      "priority": "High",
+      "reason": "Validate system prevents creation of active children under inactive parents"
+    }
+  ]
+}

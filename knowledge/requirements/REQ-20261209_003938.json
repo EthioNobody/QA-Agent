@@ -1,0 +1,36 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "What happens to subsectors when a parent sector is deleted or deactivated?",
+    "Are cascading activation/deactivation rules enforced automatically or manually?"
+  ],
+  "assumptions": [
+    "Federal admins are the only users with permissions to create sectors/subsectors",
+    "Sector status changes propagate to subsectors according to business rules",
+    "Referential integrity is enforced between sectors and subsectors"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior definition",
+    "Orphaned subsector handling when parent sector is deleted",
+    "Maximum subsector limit per sector"
+  ],
+  "risks": [
+    {
+      "description": "Data integrity violations through orphaned subsectors or invalid parent-child relationships",
+      "severity": "High"
+    },
+    {
+      "description": "Inconsistent status propagation between sectors and subsectors",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status consistency)",
+    "Data integrity (referential integrity, orphan prevention)",
+    "Authorization (admin-only creation permissions)",
+    "Cascading activation/deactivation workflows",
+    "Concurrency testing for simultaneous sector/subsector creation"
+  ],
+  "testability_score": 85,
+  "overall_risk": "High"
+}

@@ -1,0 +1,39 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "What happens when a parent sector is inactive? Are subsectors allowed to exist?",
+    "Are there limits on the number of subsectors per sector?",
+    "How is 'subsector' defined? Is it a specific entity type or a hierarchical term?"
+  ],
+  "assumptions": [
+    "Federal admins are the only users with permissions to create sectors/subsectors",
+    "Sector status (Active/Inactive) affects subsector visibility/availability",
+    "Hierarchy enforcement is handled via referential integrity constraints"
+  ],
+  "missing_requirements": [
+    "Rules for cascading activation/deactivation between sectors and subsectors",
+    "Validation for duplicate sector/subsector names",
+    "Error handling for orphaned subsectors when parent sectors are deleted"
+  ],
+  "risks": [
+    {
+      "description": "Orphaned subsectors if parent sector deletion isn't properly handled",
+      "severity": "Medium"
+    },
+    {
+      "description": "Inconsistent status propagation between sectors and subsectors",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Positive: Create valid sector/subsector relationships",
+    "Negative: Attempt to create subsector under non-existent sector",
+    "Boundary: Test maximum subsector limits per sector",
+    "Security: Verify only admins can create sectors/subsectors",
+    "Hierarchy: Validate parent-child status consistency",
+    "Data Integrity: Check for duplicate sector names",
+    "Concurrency: Simultaneous sector/subsector creation by multiple users"
+  ],
+  "testability_score": 75,
+  "overall_risk": "Medium"
+}

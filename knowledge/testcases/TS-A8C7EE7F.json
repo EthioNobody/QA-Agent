@@ -1,0 +1,210 @@
+{
+  "suite_id": "TS-A8C7EE7F",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of sector and subsector with valid data",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "No existing sectors or subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Click 'Create Sector' button",
+        "Enter valid sector name and description",
+        "Select 'Create Subsector' checkbox",
+        "Enter valid subsector name and description",
+        "Submit form"
+      ],
+      "expected_results": [
+        "Sector and subsector are created successfully",
+        "Referential integrity is enforced between parent and child"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Without Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify error when creating subsector without parent sector",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "At least one sector exists"
+      ],
+      "steps": [
+        "Navigate to Subsector Management UI",
+        "Click 'Create Subsector' button",
+        "Leave parent sector field blank",
+        "Submit form"
+      ],
+      "expected_results": [
+        "Error message displayed: 'Parent sector is required'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Deactivate Parent Sector with Active Subsectors",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify status propagation rules when deactivating parent sector",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector with at least one active subsector exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Select parent sector",
+        "Deactivate sector",
+        "Confirm action"
+      ],
+      "expected_results": [
+        "System prevents deactivation due to active subsectors",
+        "Error message: 'Cannot deactivate sector with active subsectors'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Concurrent Sector Creation",
+      "type": "Concurrency",
+      "priority": "High",
+      "description": "Verify data integrity during simultaneous sector creation",
+      "preconditions": [
+        "Two users logged in as federal admins",
+        "No existing sectors"
+      ],
+      "steps": [
+        "User 1: Navigate to Create Sector, enter 'Sector A', submit",
+        "User 2: Navigate to Create Sector, enter 'Sector A', submit"
+      ],
+      "expected_results": [
+        "User 1's sector is created successfully",
+        "User 2 receives error: 'Sector name already exists'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Orphaned Subsector Handling",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify system handles orphaned subsectors when parent is deleted",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector with active subsector exists"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Delete parent sector",
+        "Confirm deletion"
+      ],
+      "expected_results": [
+        "Subsector is marked as orphaned",
+        "System logs audit entry for orphaned record"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Accessibility Form Validation",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify form fields are accessible via screen reader",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Screen reader is enabled"
+      ],
+      "steps": [
+        "Navigate to Sector Creation form",
+        "Tab through form fields",
+        "Verify field labels and error messages are announced"
+      ],
+      "expected_results": [
+        "All form fields are labeled correctly",
+        "Error messages are announced with appropriate context"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Cascading Activation of Parent Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors inherit activation status from parent",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector is inactive with active subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Activate parent sector",
+        "Confirm activation"
+      ],
+      "expected_results": [
+        "Parent sector is activated",
+        "All subsectors are automatically activated"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Unauthorized Sector Creation Attempt",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify non-admin users cannot create sectors",
+      "preconditions": [
+        "User is logged in as non-admin",
+        "No existing sectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Click 'Create Sector' button",
+        "Enter valid sector name and description",
+        "Submit form"
+      ],
+      "expected_results": [
+        "Error message displayed: 'Permission denied'",
+        "Sector is not created"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Boundary - Max Subsector Limit",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify system enforces maximum subsector limit per sector",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Sector with max subsector limit exists"
+      ],
+      "steps": [
+        "Navigate to Subsector Management UI",
+        "Attempt to create (max limit + 1) subsectors"
+      ],
+      "expected_results": [
+        "Error message displayed: 'Subsector limit exceeded'",
+        "No additional subsectors are created"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Inactive Parent with Active Subsector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify status consistency when parent is inactive but subsector is active",
+      "preconditions": [
+        "User is logged in as federal admin",
+        "Parent sector is inactive with active subsector"
+      ],
+      "steps": [
+        "Navigate to Subsector Management UI",
+        "Attempt to deactivate subsector",
+        "Confirm action"
+      ],
+      "expected_results": [
+        "System prevents deactivation due to parent status",
+        "Error message: 'Cannot deactivate subsector under inactive parent'"
+      ]
+    }
+  ]
+}

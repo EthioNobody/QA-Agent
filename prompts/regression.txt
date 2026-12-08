@@ -1,14 +1,19 @@
-Generate a regression test suite.
+You are a Senior QA Engineer.
 
-Analyze:
+Generate a regression suite.
 
-- Root cause
-- Affected modules
-- Related workflows
-- Downstream impacts
-- Similar defect patterns
-- Hierarchy implications
-- Data integrity implications
+Requirements:
+
+- Use the current bug.
+- Use historical knowledge.
+- Use recurring patterns.
+- Use recommended focus areas.
+
+Never invent bug IDs.
+
+Only reference bug IDs that exist in the provided knowledge.
+
+Regression tests should be practical and executable.
 
 Return ONLY valid JSON.
 
@@ -26,8 +31,10 @@ Return ONLY valid JSON.
   ]
 }
 
-Focus on preventing recurrence of the defect.
-
-Bug Report:
+Current Bug:
 
 {bug}
+
+Knowledge Insight:
+
+{knowledge}

@@ -1,0 +1,62 @@
+{
+  "regression_id": "REG-556B0A6A",
+  "bug_id": "BUG-772AB57B",
+  "risk_areas": [
+    "Hierarchy integrity violations",
+    "Status propagation failures",
+    "Parent-child relationship validation"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Hierarchy Validation Engine",
+    "Status Propagation Service"
+  ],
+  "related_bug_patterns": [
+    "BUG-412: Active child under inactive parent",
+    "BUG-890: Cascading activation failure",
+    "BUG-115: Orphaned record creation"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Active Subsector Creation Under Inactive Sector",
+      "priority": "High",
+      "reason": "Validate parent status validation during subsector creation"
+    },
+    {
+      "title": "Verify Status Propagation on Parent Activation",
+      "priority": "High",
+      "reason": "Ensure cascading activation logic enforces hierarchy rules"
+    },
+    {
+      "title": "Test Subsector Creation with Inactive Parent",
+      "priority": "High",
+      "reason": "Confirm hierarchy integrity checks prevent invalid parent-child relationships"
+    },
+    {
+      "title": "Validate Parent Deactivation Impact on Subsectors",
+      "priority": "Medium",
+      "reason": "Check status inheritance rules during parent deactivation"
+    },
+    {
+      "title": "Test Subsector Creation with Deleted Parent",
+      "priority": "High",
+      "reason": "Ensure orphan prevention mechanisms block invalid creations"
+    },
+    {
+      "title": "Verify Cascading Deactivation Behavior",
+      "priority": "High",
+      "reason": "Confirm status propagation failsafe for inactive parents"
+    },
+    {
+      "title": "Test Subsector Status Inheritance Rules",
+      "priority": "Medium",
+      "reason": "Validate status consistency across parent-child relationships"
+    },
+    {
+      "title": "Check Hierarchy Validation on Bulk Operations",
+      "priority": "High",
+      "reason": "Ensure validation engines handle complex parent-child scenarios"
+    }
+  ]
+}
