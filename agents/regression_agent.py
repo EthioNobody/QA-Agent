@@ -1,10 +1,15 @@
 from uuid import uuid4
 
 from agents.base_agent import BaseAgent
-from schemas.regression import RegressionSuite
+
+from schemas.regression import (
+    RegressionSuite
+)
 
 
-class RegressionAgent(BaseAgent):
+class RegressionAgent(
+    BaseAgent
+):
 
     prompt_file = (
         "prompts/regression.txt"
@@ -12,13 +17,18 @@ class RegressionAgent(BaseAgent):
 
 
 def generate_regression(
-    bug
+    bug,
+    knowledge
 ) -> RegressionSuite:
 
     agent = RegressionAgent()
 
     result = agent.invoke(
-        bug=bug
+
+        bug=bug,
+
+        knowledge=knowledge
+
     )
 
     suite = RegressionSuite.model_validate(

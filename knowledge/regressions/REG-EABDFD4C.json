@@ -1,0 +1,50 @@
+{
+  "regression_id": "REG-EABDFD4C",
+  "bug_id": "BUG-91BC9193",
+  "risk_areas": [
+    "Hierarchy Validation",
+    "Data Integrity",
+    "Subsector Management",
+    "Sector Management"
+  ],
+  "affected_modules": [
+    "Subsector Management API endpoints",
+    "Sector Management module",
+    "Data Integrity checks"
+  ],
+  "related_bug_patterns": [
+    "BUG-1F23E9BC"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Active Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Validate hierarchy integrity rule preventing active child creation under inactive parents (root cause: missing parent status validation)"
+    },
+    {
+      "title": "Verify Status Propagation Enforcement",
+      "priority": "High",
+      "reason": "Ensure status inheritance logic blocks active subsector creation when parent is inactive (root cause: status propagation failure)"
+    },
+    {
+      "title": "Test Subsector Creation With Inactive Parent",
+      "priority": "High",
+      "reason": "Confirm system blocks subsector creation when parent sector is inactive (recurring pattern: hierarchy violation)"
+    },
+    {
+      "title": "Validate Cascading Deactivation Behavior",
+      "priority": "Medium",
+      "reason": "Check if deactivating parent automatically deactivates child subsectors (related to status inheritance)"
+    },
+    {
+      "title": "Test Orphan Record Prevention",
+      "priority": "High",
+      "reason": "Ensure system prevents orphaned subsectors when parent is deleted (data integrity requirement)"
+    },
+    {
+      "title": "Boundary Test: Multi-Level Hierarchy Validation",
+      "priority": "Medium",
+      "reason": "Verify hierarchy validation works across nested parent-child relationships (edge case for data integrity)"
+    }
+  ]
+}

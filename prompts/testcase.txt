@@ -20,6 +20,12 @@ Do not include explanations.
 
 Do not include notes.
 
+Return only valid JSON.
+
+Every test case must strictly follow the schema.
+
+Do not include commentary.
+
 Output must be parseable by Python json.loads().
 
 {

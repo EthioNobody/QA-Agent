@@ -1,0 +1,198 @@
+{
+  "suite_id": "TS-94EB00E6",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of a sector and its subsector with valid data",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "No existing sectors or subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Create a new sector with valid name and description",
+        "Create a subsector under the newly created sector"
+      ],
+      "expected_results": [
+        "Sector is created successfully",
+        "Subsector is created under the sector with correct parent-child relationship",
+        "Audit logs reflect creation actions"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Without Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify subsector creation fails without a valid parent sector",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "At least one sector exists"
+      ],
+      "steps": [
+        "Navigate to Subsector Creation form",
+        "Leave parent sector field blank",
+        "Submit form"
+      ],
+      "expected_results": [
+        "System displays error: 'Parent sector is required'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Maximum Subsectors Per Sector",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify subsector creation fails when exceeding system-defined limit",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Sector with 100 subsectors exists"
+      ],
+      "steps": [
+        "Navigate to Subsector Creation form",
+        "Create 101 subsectors under the same sector"
+      ],
+      "expected_results": [
+        "System displays error: 'Maximum subsectors limit reached'",
+        "No additional subsectors are created"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Unauthorized Subsector Creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify unauthorized users cannot create subsectors",
+      "preconditions": [
+        "System is authenticated with non-admin user",
+        "At least one sector exists"
+      ],
+      "steps": [
+        "Navigate to Subsector Creation form",
+        "Attempt to create a subsector"
+      ],
+      "expected_results": [
+        "System displays error: 'Insufficient permissions'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Inactive Parent Sector with Active Subsector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsector remains active when parent sector is inactive",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Sector with active subsector exists"
+      ],
+      "steps": [
+        "Deactivate the parent sector",
+        "Verify subsector status"
+      ],
+      "expected_results": [
+        "Parent sector status is updated to inactive",
+        "Subsector remains active with no status change"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Cascading Deactivation of Sector",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors are deactivated when parent sector is deactivated",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Sector with multiple active subsectors exists"
+      ],
+      "steps": [
+        "Deactivate the parent sector",
+        "Verify subsector statuses"
+      ],
+      "expected_results": [
+        "Parent sector status is updated to inactive",
+        "All subsectors are automatically deactivated"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Orphaned Subsector After Parent Deletion",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsector is marked as orphaned when parent is deleted",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Sector with active subsector exists"
+      ],
+      "steps": [
+        "Delete the parent sector",
+        "Verify subsector status"
+      ],
+      "expected_results": [
+        "Parent sector is deleted",
+        "Subsector is marked as orphaned with warning message"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Duplicate Subsector Name Prevention",
+      "type": "Data Integrity",
+      "priority": "Medium",
+      "description": "Verify duplicate subsector names are prevented within the same sector",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Sector with one subsector exists"
+      ],
+      "steps": [
+        "Attempt to create a subsector with same name as existing one"
+      ],
+      "expected_results": [
+        "System displays error: 'Subsector name already exists in this sector'",
+        "Duplicate subsector is not created"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Screen Reader Compatibility",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify UI is accessible to screen readers",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate Sector Management UI using keyboard",
+        "Verify screen reader announces all UI elements"
+      ],
+      "expected_results": [
+        "All UI elements are announced by screen reader",
+        "Keyboard navigation functions without errors"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Concurrent Subsector Creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify subsector creation handles concurrent requests",
+      "preconditions": [
+        "System is authenticated with admin privileges",
+        "Two users log in simultaneously"
+      ],
+      "steps": [
+        "User 1 creates subsector A",
+        "User 2 creates subsector B with same name"
+      ],
+      "expected_results": [
+        "User 1's subsector A is created successfully",
+        "User 2 receives error: 'Subsector name already exists'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "suite_id": "TS-C61DCF79",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of active sector and subsector with proper referential integrity",
+      "preconditions": [
+        "System has no existing sectors",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Create new sector with name 'Energy' and status 'Active'",
+        "Create new subsector under 'Energy' with name 'Renewables' and status 'Active'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' is created with status Active",
+        "Subsector 'Renewables' is created under 'Energy' with status Active",
+        "Referential integrity enforced between sector and subsector"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Under Inactive Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify prevention of subsector creation under inactive parent sector",
+      "preconditions": [
+        "System has existing sector 'Energy' with status 'Inactive'",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create subsector under 'Energy' with name 'Renewables'"
+      ],
+      "expected_results": [
+        "System prevents subsector creation",
+        "Error message displayed: 'Parent sector must be active'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Delete Active Parent Sector",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify prevention of parent sector deletion with active subsectors",
+      "preconditions": [
+        "System has sector 'Energy' with status 'Active'",
+        "System has subsector 'Renewables' under 'Energy'",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to delete sector 'Energy'"
+      ],
+      "expected_results": [
+        "System prevents sector deletion",
+        "Error message displayed: 'Cannot delete parent sector with active subsectors'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Cascade Deactivation of Parent Sector",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify subsector status changes when parent sector is deactivated",
+      "preconditions": [
+        "System has sector 'Energy' with status 'Active'",
+        "System has subsector 'Renewables' under 'Energy'",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Deactivate sector 'Energy'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' status changes to 'Inactive'",
+        "Subsector 'Renewables' status automatically changes to 'Inactive'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Unauthorized Access to Sector Management",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access restrictions to sector management functions",
+      "preconditions": [
+        "System has existing sectors",
+        "User has limited privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to edit existing sector"
+      ],
+      "expected_results": [
+        "System denies access",
+        "Error message displayed: 'Access denied'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Screen Reader Compatibility for Sector List",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify accessibility of sector list for screen readers",
+      "preconditions": [
+        "System has existing sectors",
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Use screen reader to traverse sector list"
+      ],
+      "expected_results": [
+        "Screen reader announces sector names and statuses",
+        "Navigation through list is functional"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Orphan Subsector Prevention",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify prevention of orphaned subsectors when parent is deleted",
+      "preconditions": [
+        "System has sector 'Energy' with status 'Active'",
+        "System has subsector 'Renewables' under 'Energy'",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Delete sector 'Energy'"
+      ],
+      "expected_results": [
+        "Sector 'Energy' is deleted",
+        "Subsector 'Renewables' is marked as 'Orphaned' and moved to separate list"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Duplicate Sector Creation",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify prevention of duplicate sector creation",
+      "preconditions": [
+        "System has existing sector 'Energy'",
+        "User has admin privileges"
+      ],
+      "steps": [
+        "Navigate to Sector Management",
+        "Attempt to create new sector with name 'Energy'"
+      ],
+      "expected_results": [
+        "System prevents duplicate sector creation",
+        "Error message displayed: 'Sector name already exists'"
+      ]
+    }
+  ]
+}

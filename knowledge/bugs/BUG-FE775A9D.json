@@ -1,0 +1,33 @@
+{
+  "bug_id": "BUG-FE775A9D",
+  "bug_type": "Hierarchy",
+  "title": "Active Subsector Created Under Inactive Sector",
+  "module": "Subsector Management",
+  "severity": "High",
+  "priority": "High",
+  "summary": "System allows creation of active subsectors under inactive parent sectors, violating hierarchy integrity rules.",
+  "preconditions": [
+    "User is authenticated federal admin",
+    "Existing sector record is marked as inactive",
+    "User has permissions to create subsectors"
+  ],
+  "steps_to_reproduce": [
+    "Navigate to Subsector Management interface",
+    "Select inactive sector from dropdown",
+    "Attempt to create new subsector with active status",
+    "Submit creation request"
+  ],
+  "expected_result": "System prevents creation of subsector under inactive sector",
+  "actual_result": "Subsector created successfully with active status under inactive sector",
+  "root_cause_hypothesis": [
+    "Missing validation for parent sector status during subsector creation",
+    "Hierarchy integrity checks not enforced in API endpoint",
+    "Status propagation logic fails for parent-child relationships"
+  ],
+  "affected_areas": [
+    "Subsector Management",
+    "Sector Management",
+    "Data Integrity",
+    "Workflow Validation"
+  ]
+}

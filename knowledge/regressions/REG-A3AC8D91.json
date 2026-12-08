@@ -1,0 +1,62 @@
+{
+  "regression_id": "REG-A3AC8D91",
+  "bug_id": "BUG-6A1EFC95",
+  "risk_areas": [
+    "Hierarchy integrity",
+    "Data integrity",
+    "Authorization enforcement"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Hierarchy Validation Service",
+    "Data Persistence Layer"
+  ],
+  "related_bug_patterns": [
+    "Inactive parent hierarchy violations",
+    "Status propagation bypasses",
+    "Parent-child relationship enforcement failures"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Validate missing validation checks for parent status during creation"
+    },
+    {
+      "title": "Cascading Activation Propagation",
+      "priority": "High",
+      "reason": "Verify status propagation logic for parent-child relationships"
+    },
+    {
+      "title": "Inactive Parent with Active Children Validation",
+      "priority": "Medium",
+      "reason": "Check orphan record prevention mechanisms"
+    },
+    {
+      "title": "Concurrent Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Test concurrency control for hierarchy integrity"
+    },
+    {
+      "title": "API Endpoint Authorization for Subsector Creation",
+      "priority": "High",
+      "reason": "Validate authorization checks for sensitive hierarchy operations"
+    },
+    {
+      "title": "Status Change Impact on Existing Subsectors",
+      "priority": "Medium",
+      "reason": "Verify cascading deactivation behavior"
+    },
+    {
+      "title": "Boundary Case: Multi-level Hierarchy Validation",
+      "priority": "Medium",
+      "reason": "Test complex parent-child status inheritance scenarios"
+    },
+    {
+      "title": "Data Persistence Verification for Hierarchy Status",
+      "priority": "High",
+      "reason": "Ensure proper data integrity during status transitions"
+    }
+  ]
+}

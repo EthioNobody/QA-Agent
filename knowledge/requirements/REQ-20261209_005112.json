@@ -1,0 +1,35 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "How does parent status (active/inactive) affect subsector status?",
+    "What happens to subsectors when a parent is deleted or deactivated?"
+  ],
+  "assumptions": [
+    "Referential integrity is enforced between sectors and subsectors",
+    "Default status for new sectors is 'Active' unless specified otherwise"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior",
+    "Duplicate prevention for sectors/subsectors",
+    "Orphan record prevention rules"
+  ],
+  "risks": [
+    {
+      "description": "Data integrity violations due to improper parent-child status propagation",
+      "severity": "High"
+    },
+    {
+      "description": "Orphaned subsectors if parent deletion is not properly handled",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status consistency)",
+    "Data integrity (referential integrity, orphan prevention)",
+    "Business rules (status propagation logic)",
+    "API behavior (create/update/delete operations)",
+    "Concurrency testing (multiple admins modifying hierarchy simultaneously)"
+  ],
+  "testability_score": 85,
+  "overall_risk": "High"
+}

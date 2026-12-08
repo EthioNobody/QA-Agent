@@ -1,0 +1,34 @@
+{
+  "feature_name": "Sector and Subsector Management",
+  "ambiguities": [
+    "What happens if a sector is deleted while subsectors exist?",
+    "Are there limits on subsector nesting depth?"
+  ],
+  "assumptions": [
+    "Sector status changes propagate to subsectors",
+    "Subsectors cannot be created under non-existent sectors"
+  ],
+  "missing_requirements": [
+    "How are cascading activation/deactivation handled?",
+    "What validation occurs when editing sector status?"
+  ],
+  "risks": [
+    {
+      "description": "Allowing subsectors under inactive sectors could create orphaned records",
+      "severity": "High"
+    },
+    {
+      "description": "Improper status propagation may cause inconsistent hierarchy states",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status consistency)",
+    "Data integrity (referential integrity checks)",
+    "Authorization (admin permissions for sector creation)",
+    "Error handling (invalid parent sector references)",
+    "Cascading operations (activation/deactivation propagation)"
+  ],
+  "testability_score": 72,
+  "overall_risk": "High"
+}

@@ -1,0 +1,198 @@
+{
+  "suite_id": "TS-2C399CD7",
+  "feature_name": "Sector and Subsector Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Valid Sector and Subsector",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of sector and subsector with valid data",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "No existing sectors or subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Create new sector with valid name and description",
+        "Create new subsector under the created sector"
+      ],
+      "expected_results": [
+        "Sector is created with Active status",
+        "Subsector is created as child of sector",
+        "Hierarchy validation passes"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Subsector Under Inactive Parent",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify error when creating subsector under inactive parent sector",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with status Inactive"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create subsector under inactive sector"
+      ],
+      "expected_results": [
+        "System displays error: 'Parent sector must be active'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Boundary - Max Subsectors Per Sector",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify subsector creation limits per sector",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with 10 subsectors"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create 11th subsector under sector"
+      ],
+      "expected_results": [
+        "System displays error: 'Maximum subsectors per sector exceeded'",
+        "Subsector creation fails"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Security - Unauthorized Subsector Creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify non-admin users cannot create subsectors",
+      "preconditions": [
+        "User is logged in with standard user privileges",
+        "Existing active sector"
+      ],
+      "steps": [
+        "Navigate to Sector Management UI",
+        "Attempt to create subsector under sector"
+      ],
+      "expected_results": [
+        "System displays error: 'Insufficient permissions'",
+        "Subsector is not created"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Accessibility - Screen Reader Navigation",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify hierarchy navigation is accessible via screen reader",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with multiple subsectors"
+      ],
+      "steps": [
+        "Enable screen reader",
+        "Navigate through sector and subsector hierarchy"
+      ],
+      "expected_results": [
+        "Screen reader announces parent-child relationships",
+        "All nodes are focusable and labeled correctly"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Hierarchy - Cascading Deactivation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors are deactivated when parent sector is deactivated",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with multiple active subsectors"
+      ],
+      "steps": [
+        "Deactivate parent sector",
+        "Check subsector statuses"
+      ],
+      "expected_results": [
+        "All subsectors are automatically deactivated",
+        "Status change is logged in audit trail"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Concurrency - Simultaneous Subsector Creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify subsector creation handles concurrent requests",
+      "preconditions": [
+        "Two users logged in with admin privileges",
+        "Existing sector with 5 subsectors"
+      ],
+      "steps": [
+        "User 1 attempts to create subsector A",
+        "User 2 attempts to create subsector B",
+        "Both users submit simultaneously"
+      ],
+      "expected_results": [
+        "Both subsectors are created successfully",
+        "No duplicate subsector names are allowed"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Data Integrity - Duplicate Subsector Prevention",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify duplicate subsector names are prevented",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing subsector with name 'Technology'"
+      ],
+      "steps": [
+        "Attempt to create another subsector with name 'Technology'"
+      ],
+      "expected_results": [
+        "System displays error: 'Duplicate subsector name'",
+        "Second subsector is not created"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Hierarchy - Orphan Prevention on Parent Deletion",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors are not deleted when parent is deleted",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with active subsectors"
+      ],
+      "steps": [
+        "Delete parent sector",
+        "Check subsector status"
+      ],
+      "expected_results": [
+        "Subsectors are marked as orphans",
+        "Audit log shows parent deletion event"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Status Propagation - Cascading Activation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify subsectors are activated when parent is activated",
+      "preconditions": [
+        "User is logged in with admin privileges",
+        "Existing sector with inactive subsectors"
+      ],
+      "steps": [
+        "Activate parent sector",
+        "Check subsector statuses"
+      ],
+      "expected_results": [
+        "All subsectors are automatically activated",
+        "Status change is logged in audit trail"
+      ]
+    }
+  ]
+}

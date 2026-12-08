@@ -1,8 +1,14 @@
 import json
 import re
 
+from services.json_repair_service import (
+    repair_json
+)
 
-def extract_json(text: str):
+
+def extract_json(
+    text: str
+):
 
     match = re.search(
         r"\{.*\}",
@@ -11,13 +17,19 @@ def extract_json(text: str):
     )
 
     if not match:
+
         raise ValueError(
             "No JSON found in response."
         )
 
     json_text = match.group()
 
+    json_text = repair_json(
+        json_text
+    )
+
     try:
+
         return json.loads(
             json_text
         )
