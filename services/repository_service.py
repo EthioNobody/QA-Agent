@@ -61,6 +61,28 @@ class Repository:
         )
 
     # =========================
+    # LOOKUPS
+    # =========================
+
+    @staticmethod
+    def get_bug_by_id(
+        bug_id: str
+    ):
+
+        for bug in Repository.load_bugs():
+
+            if (
+                bug.get(
+                    "bug_id"
+                )
+                == bug_id
+            ):
+
+                return bug
+
+        return None
+
+    # =========================
     # BUG FILTERS
     # =========================
 
@@ -105,7 +127,7 @@ class Repository:
         ]
 
     # =========================
-    # HISTORICAL RETRIEVAL
+    # KNOWLEDGE RETRIEVAL
     # =========================
 
     @staticmethod
@@ -130,24 +152,18 @@ class Repository:
         results = []
 
         results.extend(
-
             Repository.find_bugs_by_type(
                 bug_type
             )
-
         )
 
         results.extend(
-
             Repository.find_bugs_by_module(
                 module
             )
-
         )
 
         unique = {}
-
-        occurrence_count = 0
 
         for item in results:
 
@@ -163,8 +179,6 @@ class Repository:
                 == current_bug_id
             ):
                 continue
-
-            occurrence_count += 1
 
             dedupe_key = (
 
@@ -194,7 +208,7 @@ class Repository:
         )
 
     # =========================
-    # SEARCH FUNCTIONS
+    # SEARCH
     # =========================
 
     @staticmethod
@@ -265,10 +279,6 @@ class Repository:
                 )
 
         return matches
-
-    # =========================
-    # GLOBAL SEARCH
-    # =========================
 
     @staticmethod
     def search_all(
