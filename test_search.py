@@ -2,39 +2,50 @@ from agents.search_agent import (
     search_knowledge
 )
 
-result = search_knowledge(
-    "Hierarchy"
-)
+queries = [
 
-print()
+    "Hierarchy",
 
-print(
-    "Query:",
-    result.query
-)
+    "Subsector Management",
 
-print(
-    "Total Matches:",
-    result.total_matches
-)
+    "Data Integrity",
 
-print(
-    "Unique Matches:",
-    result.unique_matches
-)
+    "status propagation",
 
-print()
+    "BUG-1F23E9BC"
 
-for artifact in result.artifacts:
+]
+
+for query in queries:
+
+    result = search_knowledge(
+        query
+    )
 
     print(
-
-        artifact.score,
-
-        artifact.artifact_type,
-
-        artifact.artifact_id,
-
-        artifact.title
-
+        "\n================================="
     )
+
+    print(
+        "Query:",
+        query
+    )
+
+    print(
+        "Total:",
+        result.total_matches
+    )
+
+    print(
+        "Unique:",
+        result.unique_matches
+    )
+
+    for item in result.artifacts:
+
+        print(
+            item.score,
+            item.artifact_type,
+            item.artifact_id,
+            item.title
+        )

@@ -2,16 +2,23 @@
 
 A local-first, LLM-powered QA pipeline that transforms free-text requirements and observed defects into structured, validated QA artifacts.
 
-The system uses a locally running Ollama model (`qwen3:8b`) through the OpenAI-compatible API, Pydantic v2 schemas for validation, and a file-based knowledge repository for persistent QA intelligence.
+The core pipeline uses a locally running Ollama model (`qwen3:8b`) through the OpenAI-compatible API, Pydantic schemas, and a file-based knowledge repository. Additional local utilities provide keyword search, semantic search, knowledge exploration, dashboards, and trend summaries.
 
 The project currently supports:
 
 - Requirement Analysis
 - Test Case Generation
 - Bug Report Generation
+- Knowledge Correlation
 - Regression Suite Generation
+- Keyword Search
+- Semantic Search
+- Knowledge Exploration
+- Repository Analytics
+- Trend Analysis
+- Vector-Based Retrieval (prototype)
 
-All outputs are validated before persistence and stored in both execution reports and a reusable knowledge base.
+LLM pipeline artifacts are validated with Pydantic and saved as JSON reports and reusable knowledge files. Search and analytics utilities read those files; semantic search uses a separate, locally generated vector index.
 
 ---
 
@@ -66,7 +73,7 @@ into structured JSON artifacts that can later be reused for:
 - RAG systems
 - Future automation planning
 
-Every stage is implemented as an independent agent sharing the same QA knowledge layer.
+The pipeline stages are independent LLM agents; search and analytics are local utilities over the same file-based knowledge repository.
 
 ---
 
@@ -94,6 +101,12 @@ BugAgent
     ↓
 
 BugReport
+    ↓
+
+KnowledgeAgent
+    ↓
+
+Historical Correlation
     ↓
 
 RegressionAgent
@@ -128,7 +141,10 @@ app.py
  │         ├─> reports/bugs/<timestamp>_bug.json
  │         └─> knowledge/bugs/BUG-<8 hex>.json
  │
- ├─ 6. generate_regression(bug.model_dump())
+ ├─ 6. find_related_knowledge(bug.model_dump())
+ │    └─> KnowledgeInsight
+ │
+ ├─ 7. generate_regression(bug.model_dump(), knowledge.model_dump())
  │    └─> RegressionSuite
  │         ├─> reports/regressions/<timestamp>_regression.json
  │         └─> knowledge/regressions/REG-<8 hex>.json
@@ -143,84 +159,17 @@ app.py
 ```text
 qa-agent/
 │
-├── agents/
-│   ├── base_agent.py
-│   ├── requirement_agent.py
-│   ├── testcase_agent.py
-│   ├── bug_agent.py
-│   └── regression_agent.py
-│
-├── schemas/
-│   ├── requirement.py
-│   ├── testcase.py
-│   ├── bug.py
-│   └── regression.py
-│
-├── services/
-│   ├── ollama_service.py
-│   ├── file_service.py
-│   ├── json_service.py
-│   ├── report_service.py
-│   └── repository_service.py
-│
-├── prompts/
-│   ├── qa_rules.txt
-│   ├── requirement.txt
-│   ├── testcase.txt
-│   ├── bug.txt
-│   └── regression.txt
-│
-├── reports/
-│
-├── knowledge/
-│
-├── execution/
-│
-├── orchestrator/
-│
-├── vector_db/
-│
-└── tests/
-```
-
----
-
-# Development Environment
-
-The project is currently developed using:
-
-```text
-VS Code
-OpenCode
-Bash Terminal
-GitHub
-Python 3.13
-Ollama
-Qwen3:8b
-```
-
-Development workflow:
-
-```text
-Implement
- ↓
-
-Run locally
- ↓
-
-Validate with Pydantic
- ↓
-
-Save reports
- ↓
-
-Save knowledge
- ↓
-
-Commit
- ↓
-
-Push to GitHub
+├── agents/                 # LLM pipeline, knowledge, keyword search, and exploration
+├── schemas/                # Pydantic contracts for pipeline and utility results
+├── services/               # Ollama, persistence, repository, analytics, and embeddings
+├── repositories/           # Pickle-backed vector index
+├── prompts/                # Agent prompts and shared QA rules
+├── knowledge/              # Persistent JSON QA artifacts
+├── reports/                # Per-run output (git-ignored)
+├── data/vectors/           # Generated semantic-search index
+├── app.py                  # End-to-end QA pipeline
+├── build_vectors.py        # Build the semantic-search index
+└── test_*.py               # Manual smoke/demo scripts, not an automated suite
 ```
 
 ---
@@ -232,6 +181,7 @@ Push to GitHub
 - Python 3.13+
 - Ollama
 - qwen3:8b model
+- For semantic search only: `sentence-transformers` and `numpy`
 
 ---
 
@@ -239,6 +189,14 @@ Push to GitHub
 
 ```bash
 pip install openai pydantic python-dotenv
+```
+
+`requirements.txt` currently contains a prompt, not dependency declarations; do not install it with `pip install -r requirements.txt`.
+
+Install the extra semantic-search dependencies only if you use that feature:
+
+```bash
+pip install sentence-transformers numpy
 ```
 
 ---
@@ -309,11 +267,25 @@ bug_data = ...
 
 Edit these values to test different scenarios.
 
+Run the utility scripts from the repository root:
+
+```bash
+python test_search.py            # keyword search
+python test_explorer.py          # related-artifact exploration
+python test_dashboard.py         # knowledge summary
+python test_trends.py            # aggregate trends
+python build_vectors.py          # build the local semantic index
+python test_semantic_search.py   # semantic search (after building the index)
+python test_semantic_agent.py    # semantic-search response model
+```
+
+These `test_*.py` files print results; they do not contain pytest assertions. The `tests/` directory is currently empty.
+
 ---
 
 # Shared QA Knowledge Layer
 
-Every agent automatically prepends:
+Every LLM agent automatically prepends:
 
 ```text
 prompts/qa_rules.txt
@@ -338,6 +310,7 @@ RequirementAgent
 TestCaseAgent
 BugAgent
 RegressionAgent
+KnowledgeAgent
 ```
 
 Changes to `qa_rules.txt` immediately affect all agents.
@@ -346,7 +319,7 @@ Changes to `qa_rules.txt` immediately affect all agents.
 
 # Data Contracts
 
-All outputs are validated using Pydantic v2.
+LLM outputs and structured utility responses are validated using Pydantic v2 models. The vector repository exposes score/document tuples internally.
 
 Validation failures stop execution immediately.
 
@@ -592,7 +565,9 @@ knowledge/testcases/TS-E6CC3CD4.json
 knowledge/regressions/REG-A1B2C3D4.json
 ```
 
-Future RAG systems should consume data from `knowledge/`.
+Keyword search scans the JSON artifacts in `knowledge/`. The knowledge agent finds related bugs by type and module, and the explorer, dashboard, and trend utilities summarize the same repository.
+
+Semantic search is a separate prototype. `build_vectors.py` encodes bugs, regression suites, and test suites with `all-MiniLM-L6-v2` and stores vectors in `data/vectors/index.pkl`. The model may be downloaded the first time it is used. New or changed artifacts are not automatically synchronized with the existing index; existing artifact IDs are skipped.
 
 ---
 
@@ -706,7 +681,6 @@ execution/
 orchestrator/
 vector_db/
 tests/
-logs/
 knowledge/releases/
 ```
 
@@ -714,15 +688,21 @@ knowledge/releases/
 
 ## 4. No Automated Test Suite
 
-Validation is manual.
+The `test_*.py` files are manual output/demo scripts, not an automated test suite. There are no pytest assertions or CI checks currently configured.
 
-Planned future additions:
+Possible future additions:
 
 ```text
 pytest
 CI/CD
 GitHub Actions
 ```
+
+---
+
+## 5. Semantic Index Is Not Automatically Refreshed
+
+The vector index is a local pickle file, separate from the JSON knowledge repository. Run `build_vectors.py` to populate it. Existing artifact IDs are skipped, so changed artifacts may require removing the generated index before rebuilding.
 
 ---
 
@@ -750,23 +730,26 @@ To add a new agent:
 5. Save reports.
 6. Save knowledge artifacts.
 
-Current agents:
+Current agents and utilities:
 
 ```text
 RequirementAgent
 TestCaseAgent
 BugAgent
 RegressionAgent
+KnowledgeAgent
+Keyword search
+Semantic search (prototype)
+Knowledge explorer
+Dashboard and trend analysis
 ```
 
-Future agents:
+Not implemented:
 
 ```text
-KnowledgeAgent
-RAGAgent
+RAG answer generation
 AutomationAgent
 PlaywrightAgent
-ExploratoryAgent
 ```
 
 ---
@@ -793,6 +776,16 @@ ExploratoryAgent
 ✅ Bug Classification
 
 ✅ Hierarchy Validation
+
+✅ Historical Bug Correlation
+
+✅ Keyword Search
+
+✅ Knowledge Exploration
+
+✅ Repository Dashboard and Trend Summaries
+
+✅ Prototype Semantic Search
 ```
 
 ---
@@ -800,14 +793,6 @@ ExploratoryAgent
 ## Planned
 
 ```text
-⬜ Knowledge Search
-
-⬜ Historical Bug Correlation
-
-⬜ ChromaDB
-
-⬜ Vector Search
-
 ⬜ RAG
 
 ⬜ Automation Planning
@@ -834,6 +819,7 @@ Security notes:
 - Knowledge storage is currently plain JSON files.
 - No database is used.
 - No authentication is implemented.
-- No vector search is implemented.
+- Semantic search uses a local pickle index and Sentence Transformers; it is not backed by ChromaDB or a vector database.
+- RAG answer generation and a web/API interface are not implemented.
 
 The current implementation prioritizes simplicity, visibility, and rapid experimentation over production-grade scalability.

@@ -41,6 +41,19 @@ def calculate_bug_score(
     if q in module:
         score += 3
 
+    if q == bug.get(
+    "bug_id",
+    ""
+    ).lower():
+        score += 10
+
+    if q in bug.get(
+    "bug_id",
+    ""
+    ).lower():
+
+        score += 8
+
     return max(
         score,
         1
