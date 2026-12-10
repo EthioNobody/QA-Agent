@@ -1,0 +1,4 @@
+The system shall prevent creation of active products under inactive categories.
+When a category is deactivated, all its products must be deactivated automatically.
+The system shall maintain data integrity across all category-product relationships.
+The system shall prevent orphan products.

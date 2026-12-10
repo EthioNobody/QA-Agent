@@ -1,22 +1,61 @@
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama"
-)
 
+class OllamaService:
 
-def ask(prompt: str) -> str:
+    client = OpenAI(
 
-    response = client.chat.completions.create(
-        model="qwen3:8b",
-        temperature=0.2,
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
+        base_url=
+        "http://localhost:11434/v1",
+
+        api_key="ollama"
+
     )
 
-    return response.choices[0].message.content
+    model = "qwen3:8b"
+
+    @classmethod
+    def generate(
+        cls,
+        prompt: str
+    ):
+
+        response = (
+            cls.client.chat.completions.create(
+
+                model=cls.model,
+
+                messages=[
+
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+
+                ]
+
+            )
+        )
+
+        return (
+
+            response
+            .choices[0]
+            .message.content
+
+        )
+
+
+#
+# Backward Compatibility
+#
+
+def ask(
+    prompt: str
+):
+
+    return (
+        OllamaService.generate(
+            prompt
+        )
+    )

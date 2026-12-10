@@ -1,125 +1,61 @@
-# Current Implementation Guide
+# Current Implementation
 
-This document describes the current implementation of the QA Agent system.
-
-It is intended for developers working on the codebase and should be updated whenever architectural or behavioral changes are introduced.
+This document describes the currently implemented architecture.
 
 ---
 
-# Current Architecture
-
-The system currently follows a sequential workflow:
+# High-Level Architecture
 
 ```text
-Requirement
-    ↓
-
 RequirementAgent
-    ↓
-
-RequirementAnalysis
-    ↓
 
 TestCaseAgent
-    ↓
-
-TestSuite
-    ↓
 
 BugAgent
-    ↓
-
-BugReport
-    ↓
 
 RegressionAgent
-    ↓
 
-RegressionSuite
-```
+↓
 
-Each stage produces a structured Pydantic model that is persisted to both:
+Knowledge Repository
 
-```text
-reports/
-knowledge/
-```
+↓
 
----
+SearchAgent
 
-# Agent Overview
+SemanticSearchAgent
 
-## BaseAgent
+↓
 
-Location:
+ExplorerAgent
 
-```text
-agents/base_agent.py
-```
+DashboardService
 
-Purpose:
+TrendService
 
-Common functionality shared by all agents.
+↓
 
-Responsibilities:
+KnowledgeRetriever
 
-- Load shared QA rules
-- Load prompt template
-- Replace placeholders
-- Execute Ollama request
-- Extract JSON response
+↓
 
-Flow:
+RAGAgent
 
-```text
-build_prompt()
-    ↓
+↓
 
-ask()
-    ↓
-
-extract_json()
-    ↓
-
-return parsed object
+CLI
 ```
 
 ---
+
+# Implemented Agents
 
 ## RequirementAgent
 
-Location:
-
-```text
-agents/requirement_agent.py
-```
-
 Input:
 
-```python
-requirement: str
-```
-
-Output:
-
-```python
-RequirementAnalysis
-```
-
-Purpose:
-
-Analyze requirements and identify:
-
-- Ambiguities
-- Assumptions
-- Missing requirements
-- Risks
-- Suggested test areas
-
-Example:
-
 ```text
-Federal admin can create sectors.
+Requirement
 ```
 
 Output:
@@ -132,568 +68,230 @@ RequirementAnalysis
 
 ## TestCaseAgent
 
-Location:
-
-```text
-agents/testcase_agent.py
-```
-
 Input:
 
-```python
+```text
 RequirementAnalysis
 ```
 
 Output:
 
-```python
+```text
 TestSuite
-```
-
-Responsibilities:
-
-Generate:
-
-- Positive tests
-- Negative tests
-- Boundary tests
-- Security tests
-- Accessibility tests
-- Hierarchy tests
-- Concurrency tests
-- Data integrity tests
-
-Normalization:
-
-Before validation:
-
-```python
-type
-priority
-```
-
-are normalized.
-
-Example:
-
-```text
-data_integrity
-```
-
-becomes
-
-```text
-Data Integrity
 ```
 
 ---
 
 ## BugAgent
 
-Location:
-
-```text
-agents/bug_agent.py
-```
-
 Input:
 
 ```text
-Observed issue
+Observed Defect
 ```
 
 Output:
 
-```python
+```text
 BugReport
 ```
-
-Responsibilities:
-
-- Generate structured defect reports
-- Assign bug classification
-- Propose root-cause hypotheses
-- Identify impacted areas
-
-Bug IDs are generated in application code:
-
-```text
-BUG-XXXXXXXX
-```
-
-not by the model.
 
 ---
 
 ## RegressionAgent
 
-Location:
-
-```text
-agents/regression_agent.py
-```
-
 Input:
 
-```python
+```text
 BugReport
 ```
 
 Output:
 
-```python
+```text
 RegressionSuite
 ```
 
-Responsibilities:
+---
 
-- Identify risk areas
-- Identify affected modules
-- Identify related patterns
-- Generate regression recommendations
+## SearchAgent
 
-Regression IDs are generated in application code:
+Provides:
 
 ```text
-REG-XXXXXXXX
+Keyword Search
+```
+
+across historical artifacts.
+
+---
+
+## SemanticSearchAgent
+
+Provides:
+
+```text
+Embedding-Based Retrieval
+```
+
+using:
+
+```text
+all-MiniLM-L6-v2
 ```
 
 ---
 
-# Prompt System
+## ExplorerAgent
 
-All agents load:
-
-```text
-prompts/qa_rules.txt
-```
-
-before their own prompt.
-
-Prompt assembly:
+Generates:
 
 ```text
-qa_rules.txt
-      +
-agent_prompt.txt
-      +
-runtime input
-```
+Representative Bugs
 
-Current prompts:
+Risk Areas
 
-```text
-prompts/
-├── qa_rules.txt
-├── requirement.txt
-├── testcase.txt
-├── bug.txt
-└── regression.txt
+Root Causes
+
+Affected Modules
 ```
 
 ---
 
-# QA Knowledge Layer
+## RAGAgent
 
-The QA knowledge layer is defined in:
-
-```text
-prompts/qa_rules.txt
-```
-
-Purpose:
-
-Provide consistent QA thinking across all agents.
-
-Current focus:
+Combines:
 
 ```text
-Hierarchy Validation
-Data Integrity
-Concurrency
-Security
-Accessibility
-Business Rules
-Regression Thinking
-Root Cause Analysis
+Semantic Search
+
+Knowledge Retrieval
+
+Qwen3 Synthesis
 ```
 
-This file is considered the system's shared QA brain.
+to answer QA questions.
 
 ---
 
-# Current QA Taxonomy
+# Services
 
-## Test Case Types
+## RepositoryService
+
+Loads:
 
 ```text
-Positive
-Negative
-Boundary
-Security
-Accessibility
-Hierarchy
-Concurrency
-Data Persistence
-Data Integrity
-Business Rule
-API
-Regression
+Requirements
+
+Test Suites
+
+Bugs
+
+Regressions
 ```
 
 ---
 
-## Bug Types
+## EmbeddingService
+
+Creates embeddings using:
 
 ```text
-Validation
-Authorization
-Hierarchy
-Business Rule
-Data Integrity
-UI
-API
-Accessibility
-Performance
+Sentence Transformers
 ```
 
 ---
 
-# Data Models
+## KnowledgeRetriever
 
-## RequirementAnalysis
-
-```text
-feature_name
-
-ambiguities
-assumptions
-missing_requirements
-
-risks
-
-suggested_test_areas
-
-testability_score
-
-overall_risk
-```
+Converts raw retrieval results into structured QA knowledge.
 
 ---
 
-## TestSuite
+## DashboardService
 
-```text
-suite_id
-
-feature_name
-
-test_cases
-```
-
-Generated in code:
-
-```text
-TS-XXXXXXXX
-```
+Provides repository analytics.
 
 ---
 
-## BugReport
+## TrendService
 
-```text
-bug_id
-bug_type
-
-title
-module
-
-severity
-priority
-
-summary
-
-preconditions
-steps_to_reproduce
-
-expected_result
-actual_result
-
-root_cause_hypothesis
-
-affected_areas
-```
-
-Generated in code:
-
-```text
-BUG-XXXXXXXX
-```
+Provides historical trend analysis.
 
 ---
 
-## RegressionSuite
-
-```text
-regression_id
-
-bug_id
-
-risk_areas
-
-affected_modules
-
-related_bug_patterns
-
-regression_tests
-```
-
-Generated in code:
-
-```text
-REG-XXXXXXXX
-```
-
----
-
-# Persistence Strategy
-
-## Reports
-
-Execution history.
-
-```text
-reports/
-├── analyses
-├── testcases
-├── bugs
-└── regressions
-```
-
-Files are timestamp based.
-
-Example:
-
-```text
-20261204_224500_bug.json
-```
-
----
+# Persistence
 
 ## Knowledge
 
-Reusable artifacts.
-
 ```text
 knowledge/
-├── requirements
-├── testcases
-├── bugs
-├── regressions
-└── releases
-```
 
-Files use stable identifiers.
+requirements/
 
-Example:
+testcases/
 
-```text
-BUG-B4CB9540.json
+bugs/
 
-TS-E6CC3CD4.json
-
-REG-923ABF21.json
-```
-
-Future retrieval systems should consume these files rather than the reports directory.
-
----
-
-# RepositoryService
-
-Location:
-
-```text
-services/repository_service.py
-```
-
-Current responsibilities:
-
-- Load bugs
-- Load test suites
-
-Future responsibility:
-
-```text
-Historical bug lookups
-Pattern matching
-Regression intelligence
-RAG retrieval
+regressions/
 ```
 
 ---
 
-# Ollama Integration
-
-Current model:
+## Reports
 
 ```text
-qwen3:8b
-```
+reports/
 
-Current endpoint:
+analyses/
 
-```text
-http://localhost:11434/v1
-```
+testcases/
 
-Communication occurs through:
+bugs/
 
-```text
-services/ollama_service.py
-```
-
-Current limitation:
-
-```text
-config.py exists but is not yet wired into the runtime.
+regressions/
 ```
 
 ---
 
-# Known Technical Debt
-
-## Configuration
+# Vector Retrieval
 
 Current:
 
 ```text
-Hardcoded model
-Hardcoded endpoint
+Local VectorRepository
 ```
 
-Desired:
+Indexed:
 
 ```text
- config.py
-     ↓
-services/ollama_service.py
-```
+Bugs
 
----
+Test Suites
 
-## Placeholder Directories
-
-Not yet implemented:
-
-```text
-execution/
-orchestrator/
-vector_db/
-tests/
-logs/
-```
-
----
-
-## Vector Search
-
-Current:
-
-```text
-Plain JSON storage
+Regressions
 ```
 
 Future:
 
 ```text
-ChromaDB
+Qdrant
 ```
 
 ---
 
-## Knowledge Retrieval
+# Interface
 
 Current:
 
 ```text
-File loading
+CLI
+
+FastAPI
 ```
 
 Future:
 
 ```text
-Semantic search
-```
-
----
-
-## Automation
-
-Current:
-
-```text
-Not implemented
-```
-
-Future:
-
-```text
-Playwright Planner
-Playwright Executor
-```
-
----
-
-# Planned Evolution
-
-Phase 1 (Current)
-
-```text
-Requirement Agent
-Test Case Agent
-Bug Agent
-Regression Agent
-```
-
-Phase 2
-
-```text
-Knowledge Search
-Historical Bug Correlation
-Regression Intelligence
-```
-
-Phase 3
-
-```text
-ChromaDB
-Vector Search
-RAG
-```
-
-Phase 4
-
-```text
-Automation Planning
-Playwright Execution
-Exploratory Testing
-```
-
----
-
-# Success Criterion
-
-The project becomes successful when historical QA knowledge can be reused automatically to:
-
-```text
-Generate better tests
-
-Generate better bug reports
-
-Recommend regressions
-
-Detect recurring defect patterns
-
-Enable intelligent exploratory testing
+Web UI
 ```

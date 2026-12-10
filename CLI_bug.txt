@@ -1,0 +1,4 @@
+An active product can be created under an inactive category.
+Products remain active after their parent category is deactivated.
+Deleting a category leaves its products without a valid category (orphan products).
+A product can be saved without selecting a category.
