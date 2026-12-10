@@ -1,60 +1,76 @@
 # Project Goal
 
-Build a local-first, LLM-powered QA intelligence platform that transforms requirements, test ideas, defects, and historical QA knowledge into structured, validated, reusable QA artifacts.
+Build a local-first AI-powered QA Intelligence Platform capable of assisting software testers throughout the software quality lifecycle.
 
-The project uses a locally running Ollama model (`qwen3:8b`), Pydantic schemas, prompt-driven agents, and a file-based knowledge repository to support QA workflows without relying on cloud services.
+Unlike traditional QA generators, the goal is to create a system that continuously learns from historical QA artifacts and uses previous knowledge to support future QA decisions.
 
 ---
 
 # Vision
 
-Create an AI-assisted QA system capable of thinking like an experienced QA engineer.
+Create an AI assistant that behaves like an experienced QA Engineer.
 
-The system should not only generate artifacts, but also preserve and reuse QA knowledge over time.
+The platform should:
 
-Long-term:
-
-```text
-Requirements
-      ↓
-
-Requirement Analysis
-      ↓
-
-Test Design
-      ↓
-
-Defect Analysis
-      ↓
-
-Regression Intelligence
-      ↓
-
-Historical Knowledge
-      ↓
-
-Automated QA Decision Support
-```
-
-The platform should gradually evolve into a self-improving QA knowledge system.
+- Understand requirements
+- Design tests
+- Analyze defects
+- Recommend regressions
+- Search historical knowledge
+- Learn from prior QA artifacts
+- Provide QA decision support
 
 ---
 
-# Primary Objectives
+# End-State Vision
 
-## 1. Requirement Analysis
+```text
+User
+
+↓
+
+
+CLI
+Web UI
+API
+
+↓
+
+
+QA Assistant
+
+↓
+
+
+Requirement Intelligence
+
+Test Intelligence
+
+Defect Intelligence
+
+Regression Intelligence
+
+Knowledge Intelligence
+
+↓
+
+
+Historical QA Knowledge
+
+↓
+
+
+Decision Support
+```
+
+---
+
+# Strategic Objectives
+
+## Requirement Intelligence
 
 Convert free-text requirements into structured QA analysis.
 
-Identify:
-
-- Ambiguities
-- Assumptions
-- Missing requirements
-- Risks
-- Test areas
-- Testability concerns
-
 Output:
 
 ```text
@@ -63,21 +79,9 @@ RequirementAnalysis
 
 ---
 
-## 2. Test Case Generation
+## Test Intelligence
 
-Generate comprehensive test scenarios and test cases from analyzed requirements.
-
-Coverage should include:
-
-- Positive testing
-- Negative testing
-- Boundary testing
-- Security testing
-- Accessibility testing
-- Hierarchy validation
-- Concurrency testing
-- Data integrity testing
-- Business rule validation
+Generate comprehensive test scenarios and coverage strategies.
 
 Output:
 
@@ -87,20 +91,9 @@ TestSuite
 
 ---
 
-## 3. Bug Report Generation
+## Defect Intelligence
 
-Transform informal defect descriptions into professional bug reports.
-
-Generate:
-
-- Classification
-- Severity
-- Priority
-- Reproduction steps
-- Expected result
-- Actual result
-- Root-cause hypotheses
-- Affected areas
+Transform informal issue descriptions into professional bug reports.
 
 Output:
 
@@ -110,18 +103,9 @@ BugReport
 
 ---
 
-## 4. Regression Intelligence
+## Regression Intelligence
 
-Generate targeted regression recommendations from identified defects.
-
-Analyze:
-
-- Impacted modules
-- Related workflows
-- Risk areas
-- Similar defect patterns
-- Hierarchical implications
-- Data integrity implications
+Generate targeted regression recommendations based on historical defects.
 
 Output:
 
@@ -131,159 +115,53 @@ RegressionSuite
 
 ---
 
-## 5. Knowledge Preservation
+## Knowledge Intelligence
 
-Persist every generated artifact for future reuse.
-
-Store:
+Store and reuse:
 
 ```text
 Requirements
+
 Test Suites
+
 Bug Reports
+
 Regression Suites
 ```
 
-inside:
+Support:
 
 ```text
-knowledge/
+Historical Search
+
+Pattern Detection
+
+Semantic Retrieval
+
+RAG
+
+Cross-project Learning
 ```
-
-to enable future:
-
-- Historical analysis
-- Defect pattern recognition
-- Similarity search
-- Regression intelligence
-- Retrieval-Augmented Generation (RAG)
-
----
-
-# Current Implementation
-
-Currently implemented:
-
-```text
-✅ RequirementAgent
-
-✅ TestCaseAgent
-
-✅ BugAgent
-
-✅ RegressionAgent
-
-✅ Shared QA Knowledge Layer
-
-✅ JSON Validation
-
-✅ File-based Knowledge Repository
-
-✅ Report Persistence
-
-✅ Local Ollama Integration
-```
-
-Current pipeline:
-
-```text
-Requirement
-     ↓
-
-RequirementAgent
-     ↓
-
-RequirementAnalysis
-     ↓
-
-TestCaseAgent
-     ↓
-
-TestSuite
-     ↓
-
-BugAgent
-     ↓
-
-BugReport
-     ↓
-
-RegressionAgent
-     ↓
-
-RegressionSuite
-```
-
-All stages run locally.
-
-No cloud APIs are used.
 
 ---
 
 # Success Criteria
 
-The project is considered successful when:
+The platform is successful when it can:
 
-## Functional Success
+✅ Generate QA artifacts
 
-Every agent:
+✅ Persist QA knowledge
 
-- Produces valid JSON
-- Passes Pydantic validation
-- Generates meaningful QA artifacts
-- Persists outputs successfully
+✅ Search historical artifacts
 
----
+✅ Correlate previous defects
 
-## Workflow Success
+✅ Retrieve semantically similar issues
 
-The full pipeline completes:
+✅ Answer QA questions using historical context
 
-```text
-Requirement
-    ↓
-
-Requirement Analysis
-    ↓
-
-Test Cases
-    ↓
-
-Bug Report
-    ↓
-
-Regression Suite
-```
-
-with no manual intervention.
-
----
-
-## Knowledge Success
-
-The platform accumulates reusable QA knowledge.
-
-Artifacts can be:
-
-- Retrieved
-- Correlated
-- Reused
-- Expanded
-
-for future QA decisions.
-
----
-
-## Quality Success
-
-Generated outputs demonstrate:
-
-- Consistency
-- QA domain awareness
-- Hierarchy validation awareness
-- Security awareness
-- Data integrity awareness
-- Regression-focused thinking
+✅ Support intelligent QA decision making
 
 ---
 
@@ -291,224 +169,86 @@ Generated outputs demonstrate:
 
 ## Local First
 
-Everything should run:
+Everything runs locally.
 
-```text
-Locally
-Offline
-Developer-controlled
-```
-
-using local Ollama models whenever possible.
+No cloud dependency is required.
 
 ---
 
-## Transparency
+## Developer Ownership
 
-The system should remain understandable.
-
-Preferred:
+Data remains:
 
 ```text
-Simple prompts
-Simple schemas
-Plain JSON
-Readable code
-```
+Local
 
-Avoid:
+Auditable
 
-```text
-Hidden chains
-Complex orchestration
-Black-box workflows
+Inspectable
 ```
 
 ---
 
 ## Schema Driven
 
-Every agent must be constrained by:
+All outputs must pass:
 
 ```text
-Pydantic contracts
+Pydantic Validation
 ```
 
-Model output must never be trusted without validation.
+before use.
 
 ---
 
 ## Knowledge Preservation
 
-Generated QA knowledge should never be transient.
+Generated knowledge should never be transient.
 
-Every meaningful artifact should be stored for future reuse.
-
----
-
-## Extensibility
-
-The architecture should make it easy to add:
-
-- New agents
-- New artifact types
-- New schemas
-- New prompt strategies
-- New retrieval methods
-
-without redesigning the platform.
-
----
-
-# Non-Goals
-
-The current project does NOT aim to provide:
-
-## Test Execution
-
-Not currently responsible for:
-
-```text
-Running tests
-Executing Playwright scripts
-Driving browsers
-Performing automation
-```
-
----
-
-## Web Applications
-
-The platform is not:
-
-```text
-A SaaS product
-A web portal
-A multi-user service
-```
-
----
-
-## Enterprise Infrastructure
-
-The system does not currently provide:
-
-```text
-Orchestration
-Scheduling
-Distributed execution
-Job queues
-Observability
-```
-
----
-
-## Production AI Platform Features
-
-Not yet implemented:
-
-```text
-Vector databases
-
-RAG
-
-Embeddings
-
-Semantic search
-
-Agent memory
-
-Multi-agent planning
-```
-
-These are future enhancements.
+Every meaningful artifact should be reusable.
 
 ---
 
 # Future Direction
 
-## Phase 1 — Current
+Phase 1:
 
 ```text
-Requirement Analysis
+✅ Generation
 
-Test Case Generation
+✅ Storage
 
-Bug Report Generation
-
-Regression Generation
-
-Knowledge Persistence
+✅ Retrieval
 ```
 
----
-
-## Phase 2
+Phase 2:
 
 ```text
-Knowledge Search
+✅ Search
 
-Historical Bug Correlation
+✅ Semantic Search
 
-Regression Intelligence
-
-Cross-project QA Reuse
+✅ RAG
 ```
 
----
-
-## Phase 3
+Phase 3:
 
 ```text
-ChromaDB
+✅ FastAPI
 
-Embeddings
+Web UI
 
-Vector Search
+SQLite
 
-RAG
+Qdrant
 ```
 
----
-
-## Phase 4
+Phase 4:
 
 ```text
-Automation Planning
-
 Playwright Planner
 
-Automation Generation
+Playwright Execution
 
-Exploratory Testing Support
-```
-
----
-
-# End Goal
-
-The ultimate goal is to build a QA intelligence system capable of:
-
-```text
-Understanding requirements
-
-Designing tests
-
-Analyzing defects
-
-Recommending regressions
-
-Reusing historical knowledge
-
-Supporting intelligent QA decision-making
-```
-
-while remaining:
-
-```text
-Local-first
-Transparent
-Extensible
-Easy to understand
-Developer-controlled
+Automation Intelligence
 ```

@@ -8,6 +8,10 @@ class RetrievedContext(
 
     artifact_id: str
 
+    artifact_type: str
+
+    similarity_score: float
+
     content: str
 
 
@@ -17,8 +21,16 @@ class RAGResponse(
 
     question: str
 
-    retrieved_context: List[
+    contexts: List[
         RetrievedContext
     ]
 
     answer: str
+
+    root_causes: List[
+        str
+    ]
+
+    related_artifacts: List[
+        str
+    ]

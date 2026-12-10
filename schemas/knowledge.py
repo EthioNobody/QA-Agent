@@ -1,28 +1,23 @@
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 
 
-class SimilarBug(BaseModel):
+class KnowledgeArtifact(
+    BaseModel
+):
 
-    bug_id: str
+        artifact_id: str
 
-    bug_type: str
+        artifact_type: str
 
-    title: str
+        module: Optional[str] = None
 
-    module: str
+        bug_type: Optional[str] = None
 
-    severity: str
+        root_causes: List[str] = []
 
-    priority: str
+        risk_areas: List[str] = []
 
+        related_patterns: List[str] = []
 
-class KnowledgeInsight(BaseModel):
-
-    similar_bugs: List[SimilarBug]
-
-    recurring_patterns: List[str]
-
-    recommended_focus_areas: List[str]
-
-    occurrence_count: int = 0
+        content: str

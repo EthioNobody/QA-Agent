@@ -1,0 +1,7 @@
+APP_NAME=QA Intelligence Platform
+APP_VERSION=1.0.0
+
+OLLAMA_BASE_URL=http://localhost:11434/v1
+OLLAMA_MODEL=qwen3:8b
+
+LOG_LEVEL=INFO
