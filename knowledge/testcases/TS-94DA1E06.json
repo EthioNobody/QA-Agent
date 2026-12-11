@@ -1,0 +1,140 @@
+{
+  "suite_id": "TS-94DA1E06",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department with Active Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of active department and active unit with valid parent-child relationship",
+      "preconditions": [
+        "System has admin privileges",
+        "No existing departments or units in database"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Navigate to department creation form",
+        "Create department with valid name and status 'Active'",
+        "Navigate to unit creation form",
+        "Select the newly created department as parent",
+        "Create unit with valid name and status 'Active'"
+      ],
+      "expected_results": [
+        "Department is created successfully",
+        "Unit is created successfully",
+        "Unit is correctly linked to department in database",
+        "Status 'Active' is maintained for both entities"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents creation of unit under inactive department",
+      "preconditions": [
+        "System has admin privileges",
+        "Existing department with status 'Inactive'"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Navigate to unit creation form",
+        "Select inactive department as parent",
+        "Create unit with valid name"
+      ],
+      "expected_results": [
+        "System displays error message 'Cannot create unit under inactive department'",
+        "Unit is not created in database",
+        "Parent department status validation is enforced"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Status Transition: Active Department to Inactive",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify cascading deactivation behavior when parent department is deactivated",
+      "preconditions": [
+        "System has admin privileges",
+        "Existing department with active status and associated units"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Navigate to department details",
+        "Deactivate department",
+        "Verify unit status changes"
+      ],
+      "expected_results": [
+        "Department status changes to 'Inactive'",
+        "All child units automatically transition to 'Inactive' status",
+        "Status propagation is enforced through hierarchy"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Unauthorized User Attempts Department Creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control prevents unauthorized department creation",
+      "preconditions": [
+        "System has multiple user roles",
+        "No existing departments in database"
+      ],
+      "steps": [
+        "Log in as non-admin user",
+        "Navigate to department creation form",
+        "Attempt to create department with valid name"
+      ],
+      "expected_results": [
+        "System displays 'Access denied' error",
+        "Department is not created in database",
+        "Authorization checks are enforced"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Keyboard Navigation for Unit Creation",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify screen reader compatibility for unit creation form",
+      "preconditions": [
+        "System has accessibility settings enabled",
+        "Existing active department in database"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Navigate to unit creation form using keyboard",
+        "Select parent department using screen reader",
+        "Fill form fields and submit"
+      ],
+      "expected_results": [
+        "Screen reader announces form fields correctly",
+        "Parent department selection is accessible via keyboard",
+        "Unit is created successfully with proper hierarchy"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Parent-Child Relationship Validation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify system prevents orphaned unit records",
+      "preconditions": [
+        "System has admin privileges",
+        "Existing department with active status"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Create unit under active department",
+        "Deactivate department",
+        "Attempt to edit unit"
+      ],
+      "expected_results": [
+        "Unit remains linked to department in database",
+        "System prevents orphaned records",
+        "Referential integrity is maintained"
+      ]
+    }
+  ]
+}

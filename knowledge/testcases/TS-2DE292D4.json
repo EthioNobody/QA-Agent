@@ -1,0 +1,182 @@
+{
+  "suite_id": "TS-2DE292D4",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department and Active Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of active department and active unit with valid hierarchy",
+      "preconditions": [
+        "System is initialized with no existing departments or units"
+      ],
+      "steps": [
+        "Create a department with status 'Active'",
+        "Create a unit under the active department with status 'Active'"
+      ],
+      "expected_results": [
+        "Department is created successfully with status 'Active'",
+        "Unit is created successfully under the department with status 'Active'",
+        "Referential integrity is maintained between department and unit"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents creation of unit under inactive department",
+      "preconditions": [
+        "System has an inactive department"
+      ],
+      "steps": [
+        "Attempt to create a unit under the inactive department"
+      ],
+      "expected_results": [
+        "System returns error: 'Unit cannot be created under inactive department'",
+        "Unit is not created in the database"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Create Unit When Parent Department is Deleted",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents creation of unit when parent department is deleted",
+      "preconditions": [
+        "System has a department marked as deleted"
+      ],
+      "steps": [
+        "Attempt to create a unit under the deleted department"
+      ],
+      "expected_results": [
+        "System returns error: 'Parent department does not exist'",
+        "Unit is not created in the database"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Cascading Deactivation of Units When Parent Department is Deactivated",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify units are automatically deactivated when parent department is deactivated",
+      "preconditions": [
+        "System has an active department with multiple active units"
+      ],
+      "steps": [
+        "Deactivate the parent department"
+      ],
+      "expected_results": [
+        "Parent department status is updated to 'Inactive'",
+        "All child units are automatically set to 'Inactive' status"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Concurrent Department Creation by Multiple Users",
+      "type": "Concurrency",
+      "priority": "High",
+      "description": "Verify system handles concurrent department creation requests",
+      "preconditions": [
+        "Two users attempt to create departments simultaneously"
+      ],
+      "steps": [
+        "User 1 creates department A",
+        "User 2 creates department B"
+      ],
+      "expected_results": [
+        "Department A is created successfully",
+        "Department B is created successfully",
+        "No concurrency conflicts occur"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Data Persistence of Department-Unit Relationships",
+      "type": "Data Persistence",
+      "priority": "High",
+      "description": "Verify department-unit relationships persist after system restart",
+      "preconditions": [
+        "System has valid department and unit relationships"
+      ],
+      "steps": [
+        "Shut down system",
+        "Restart system",
+        "Verify department-unit relationships"
+      ],
+      "expected_results": [
+        "All department-unit relationships are retained in the database",
+        "No data integrity issues detected"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Maximum Units Per Department",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify system enforces maximum units per department limit",
+      "preconditions": [
+        "System has a department with units approaching maximum limit"
+      ],
+      "steps": [
+        "Attempt to create unit beyond maximum allowed"
+      ],
+      "expected_results": [
+        "System returns error: 'Maximum units per department exceeded'",
+        "Unit is not created in the database"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Unauthorized User Attempts to Create Department",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify system blocks unauthorized department creation",
+      "preconditions": [
+        "User with no department creation permissions attempts to create department"
+      ],
+      "steps": [
+        "User attempts to create department via API/UI"
+      ],
+      "expected_results": [
+        "System returns 403 Forbidden error",
+        "Department is not created in the database"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Orphaned Unit Records After Department Deletion",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify system prevents orphaned unit records after department deletion",
+      "preconditions": [
+        "System has department with active units"
+      ],
+      "steps": [
+        "Delete the department"
+      ],
+      "expected_results": [
+        "Department is marked as deleted",
+        "All child units are automatically deleted or marked as orphaned"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Circular Reference Prevention in Hierarchy",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify system prevents circular references in department-unit hierarchy",
+      "preconditions": [
+        "System has department A and department B"
+      ],
+      "steps": [
+        "Attempt to create a circular reference (A as parent of B and B as parent of A)"
+      ],
+      "expected_results": [
+        "System returns error: 'Circular reference detected in hierarchy'",
+        "No changes are made to the database"
+      ]
+    }
+  ]
+}

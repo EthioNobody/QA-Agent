@@ -1,0 +1,151 @@
+{
+  "suite_id": "TS-D33E6D76",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC_HIER_001",
+      "title": "Create Unit Under Active Parent Department",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify units can be created under active departments",
+      "preconditions": [
+        "A department with status 'Active' exists"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select the active department as parent",
+        "Submit form with valid unit details"
+      ],
+      "expected_results": [
+        "Unit is successfully created under the department",
+        "Unit status is set to 'Active'"
+      ]
+    },
+    {
+      "id": "TC_HIER_002",
+      "title": "Prevent Unit Creation Under Inactive Parent Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify units cannot be created under inactive departments",
+      "preconditions": [
+        "A department with status 'Inactive' exists"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select the inactive department as parent",
+        "Submit form with valid unit details"
+      ],
+      "expected_results": [
+        "System prevents unit creation",
+        "Error message: 'Parent department must be active'"
+      ]
+    },
+    {
+      "id": "TC_HIER_003",
+      "title": "Cascade Deactivation to Child Units",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify deactivating a department deactivates all child units",
+      "preconditions": [
+        "A department with active child units exists"
+      ],
+      "steps": [
+        "Deactivate the parent department",
+        "Verify child unit statuses"
+      ],
+      "expected_results": [
+        "All child units are automatically deactivated",
+        "Audit log shows status change for each unit"
+      ]
+    },
+    {
+      "id": "TC_DATA_001",
+      "title": "Prevent Duplicate Department Creation",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify duplicate department names are blocked",
+      "preconditions": [
+        "A department with name 'HR' exists"
+      ],
+      "steps": [
+        "Attempt to create another department with name 'HR'"
+      ],
+      "expected_results": [
+        "System prevents duplicate creation",
+        "Error message: 'Department name already exists'"
+      ]
+    },
+    {
+      "id": "TC_SEC_001",
+      "title": "Unauthorized User Cannot Create Department",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for department creation",
+      "preconditions": [
+        "User without department creation permissions is logged in"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Submit form with valid department details"
+      ],
+      "expected_results": [
+        "System blocks creation",
+        "Error message: 'Permission denied'"
+      ]
+    },
+    {
+      "id": "TC_BND_001",
+      "title": "Maximum Hierarchy Depth Enforcement",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify system enforces maximum hierarchy depth",
+      "preconditions": [
+        "Maximum allowed hierarchy depth is 5"
+      ],
+      "steps": [
+        "Create a department with 5 nested units",
+        "Attempt to create a 6th level unit"
+      ],
+      "expected_results": [
+        "6th level unit creation is rejected",
+        "Error message: 'Hierarchy depth exceeds limit'"
+      ]
+    },
+    {
+      "id": "TC_ACC_001",
+      "title": "Screen Reader Accessibility for Department List",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify department list is accessible via screen readers",
+      "preconditions": [
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate to department list page",
+        "Use screen reader to traverse list items"
+      ],
+      "expected_results": [
+        "Screen reader announces department names and statuses",
+        "Navigation is possible via keyboard"
+      ]
+    },
+    {
+      "id": "TC_HIER_004",
+      "title": "Orphaned Unit Prevention on Parent Deletion",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify units are not left orphaned when parent is deleted",
+      "preconditions": [
+        "A department with active child units exists"
+      ],
+      "steps": [
+        "Delete the parent department",
+        "Verify child unit status"
+      ],
+      "expected_results": [
+        "Child units are marked as 'Inactive'",
+        "Referential integrity maintained"
+      ]
+    }
+  ]
+}

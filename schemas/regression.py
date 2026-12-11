@@ -1,31 +1,63 @@
-from pydantic import BaseModel
-from typing import List, Optional, Literal
+from uuid import uuid4
+
+from pydantic import (
+    BaseModel,
+    Field
+)
+
+from typing import (
+    List,
+    Literal
+)
 
 
-class RegressionTest(BaseModel):
+PriorityType = Literal[
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+]
+
+
+class RegressionTest(
+    BaseModel
+):
 
     title: str
 
-    priority: Literal[
-        "Low",
-        "Medium",
-        "High",
-        "Critical"
-    ]
+    priority: PriorityType
 
     reason: str
 
 
-class RegressionSuite(BaseModel):
+class RegressionSuite(
+    BaseModel
+):
 
-    regression_id: Optional[str] = None
+    regression_id: str = Field(
+
+        default_factory=lambda:
+
+        f"REG-{uuid4().hex[:8].upper()}"
+
+    )
 
     bug_id: str
 
-    risk_areas: List[str]
+    risk_areas: List[str] = Field(
+        default_factory=list
+    )
 
-    affected_modules: List[str]
+    affected_modules: List[str] = Field(
+        default_factory=list
+    )
 
-    related_bug_patterns: List[str]
+    related_bug_patterns: List[str] = Field(
+        default_factory=list
+    )
 
-    regression_tests: List[RegressionTest]
+    regression_tests: List[
+        RegressionTest
+    ] = Field(
+        default_factory=list
+    )

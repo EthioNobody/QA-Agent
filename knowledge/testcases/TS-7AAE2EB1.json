@@ -1,0 +1,164 @@
+{
+  "suite_id": "TS-7AAE2EB1",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department and Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of active department and active unit under it",
+      "preconditions": [
+        "User has create permissions for departments and units",
+        "System has no existing departments or units"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Create a department with status 'Active'",
+        "Navigate to unit creation form",
+        "Create a unit under the newly created department"
+      ],
+      "expected_results": [
+        "Department is created with status 'Active'",
+        "Unit is created under the department with status 'Active'",
+        "Relationship between department and unit is stored in database"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Attempt to create unit under inactive department",
+      "preconditions": [
+        "User has create permissions for units",
+        "System contains an inactive department"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select the inactive department as parent",
+        "Submit unit creation"
+      ],
+      "expected_results": [
+        "System displays error message 'Parent department must be active'",
+        "Unit is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Maximum Units Per Department",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify unit creation limits per department",
+      "preconditions": [
+        "System enforces maximum units per department (e.g., 100)",
+        "Department with no units exists"
+      ],
+      "steps": [
+        "Create 100 units under a department",
+        "Attempt to create 101st unit"
+      ],
+      "expected_results": [
+        "100 units are successfully created",
+        "System displays error 'Maximum units per department exceeded'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Parent Status Change Propagation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify unit status inheritance when parent department status changes",
+      "preconditions": [
+        "Department and unit exist with parent active",
+        "User has edit permissions for department status"
+      ],
+      "steps": [
+        "Navigate to department edit form",
+        "Change department status to 'Inactive'",
+        "Save changes"
+      ],
+      "expected_results": [
+        "Department status is updated to 'Inactive'",
+        "All units under department are marked as 'Inactive'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Cascading Deactivation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify cascading deactivation of units when department is deactivated",
+      "preconditions": [
+        "Department with active units exists",
+        "User has permission to deactivate department"
+      ],
+      "steps": [
+        "Navigate to department edit form",
+        "Deactivate department",
+        "Save changes"
+      ],
+      "expected_results": [
+        "Department status is set to 'Inactive'",
+        "All units under department are marked as 'Inactive'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Referential Integrity on Department Deletion",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify handling of units when parent department is deleted",
+      "preconditions": [
+        "Department with active units exists",
+        "User has delete permissions for department"
+      ],
+      "steps": [
+        "Navigate to department deletion form",
+        "Select department with units",
+        "Attempt to delete department"
+      ],
+      "expected_results": [
+        "System displays warning 'Deleting department will orphan units'",
+        "Department is not deleted",
+        "Units remain in system with null parent reference"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Authorization for Department Creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for department creation",
+      "preconditions": [
+        "User without create permissions for departments",
+        "System has no existing departments"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Attempt to create department"
+      ],
+      "expected_results": [
+        "System displays error 'Unauthorized access'",
+        "Department is not created"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Data Persistence for Department-Unit Relationships",
+      "type": "Data Persistence",
+      "priority": "High",
+      "description": "Verify department-unit relationships are stored correctly",
+      "preconditions": [
+        "Department and unit exist with valid relationship"
+      ],
+      "steps": [
+        "Query database for department-unit relationships"
+      ],
+      "expected_results": [
+        "Database records show correct parent-child relationships",
+        "Status changes are reflected in relationship records"
+      ]
+    }
+  ]
+}

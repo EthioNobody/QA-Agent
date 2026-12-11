@@ -1,0 +1,52 @@
+{
+  "regression_id": "REG-853DE446",
+  "bug_id": "BUG-346FE3D1",
+  "risk_areas": [
+    "Data integrity",
+    "Hierarchy validation",
+    "Parent-child relationship enforcement"
+  ],
+  "affected_modules": [
+    "Subsector Management"
+  ],
+  "related_bug_patterns": [
+    "BUG-1F23E9BC",
+    "BUG-346FE3D1",
+    "BUG-5C37AB36",
+    "BUG-6A1EFC95",
+    "BUG-772AB57B",
+    "BUG-7EBE890D",
+    "BUG-91BC9193",
+    "BUG-9D9B1356",
+    "BUG-B4CB9540",
+    "BUG-B5E7B650",
+    "BUG-FE775A9D"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Validate hierarchy validation rules prevent active subsector creation under inactive sectors"
+    },
+    {
+      "title": "Status Propagation on Parent Activation",
+      "priority": "High",
+      "reason": "Ensure cascading activation propagates to child subsectors"
+    },
+    {
+      "title": "Referential Integrity on Parent Deletion",
+      "priority": "High",
+      "reason": "Verify system prevents subsector creation when parent sector is deleted"
+    },
+    {
+      "title": "Concurrency Conflict Resolution",
+      "priority": "Medium",
+      "reason": "Test simultaneous subsector creation attempts under inactive parent"
+    },
+    {
+      "title": "Data Persistence Validation",
+      "priority": "High",
+      "reason": "Confirm system rejects invalid hierarchy relationships in database"
+    }
+  ]
+}

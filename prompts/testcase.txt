@@ -28,6 +28,32 @@ Do not include commentary.
 
 Output must be parseable by Python json.loads().
 
+IMPORTANT
+
+Allowed test types are ONLY:
+
+Positive
+Negative
+Boundary
+Security
+Accessibility
+Hierarchy
+Concurrency
+Data Persistence
+Data Integrity
+Business Rule
+API
+Regression
+
+Do not invent new types.
+
+Map any workflow validation,
+error handling,
+authorization,
+authentication,
+or status propagation tests
+to the closest allowed category.
+
 {
   "feature_name":"",
   "test_cases":[

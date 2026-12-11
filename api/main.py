@@ -38,6 +38,10 @@ from api.routes.generation import (
     router as generation_router
 )
 
+from api.routes.upload import (
+    router as upload_router
+)
+
 
 app = FastAPI(
 
@@ -104,5 +108,10 @@ app.include_router(
 
 app.include_router(
     generation_router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    upload_router,
     prefix=API_PREFIX
 )

@@ -1,0 +1,146 @@
+{
+  "suite_id": "TS-7674E236",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department with Active Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of active department and active unit under it",
+      "preconditions": [
+        "System has no existing departments or units"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to department creation form",
+        "Create department with name 'IT' and active status",
+        "Navigate to unit creation form",
+        "Create unit with name 'Dev Team' under 'IT' department"
+      ],
+      "expected_results": [
+        "Department 'IT' is created with active status",
+        "Unit 'Dev Team' is created under 'IT' department with active status",
+        "Referential integrity is maintained between department and unit"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents unit creation under inactive department",
+      "preconditions": [
+        "Department 'HR' exists with inactive status"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to unit creation form",
+        "Attempt to create unit 'Recruiting' under 'HR' department"
+      ],
+      "expected_results": [
+        "System displays error message 'Units cannot be created under inactive departments'",
+        "Unit 'Recruiting' is not created"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Maximum Units Per Department",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify system enforces maximum units per department",
+      "preconditions": [
+        "Department 'Engineering' exists with active status",
+        "System allows up to 50 units per department"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to unit creation form",
+        "Create 50 units under 'Engineering' department",
+        "Attempt to create 51st unit"
+      ],
+      "expected_results": [
+        "First 50 units are successfully created",
+        "System displays error 'Maximum units per department exceeded'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Admin vs Non-Admin Unit Creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for unit creation",
+      "preconditions": [
+        "Non-admin user 'John' is logged in",
+        "Admin user 'Admin' is logged in"
+      ],
+      "steps": [
+        "Non-admin user 'John' attempts to create department",
+        "Admin user 'Admin' attempts to create department"
+      ],
+      "expected_results": [
+        "Non-admin user 'John' receives 'Insufficient permissions' error",
+        "Admin user 'Admin' successfully creates department"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Error Message Accessibility",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify error messages are accessible for screen readers",
+      "preconditions": [
+        "Department 'Finance' exists with inactive status"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to unit creation form",
+        "Attempt to create unit 'Accounting' under 'Finance' department",
+        "Check screen reader announcement for error message"
+      ],
+      "expected_results": [
+        "System displays error message 'Units cannot be created under inactive departments'",
+        "Screen reader announces error message clearly"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Parent Deactivation Propagation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify units are marked inactive when parent department is deactivated",
+      "preconditions": [
+        "Department 'Marketing' exists with active status",
+        "Unit 'Campaign Team' exists under 'Marketing' department"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to department 'Marketing' settings",
+        "Deactivate 'Marketing' department"
+      ],
+      "expected_results": [
+        "Department 'Marketing' is deactivated",
+        "Unit 'Campaign Team' status is automatically set to inactive"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Department Deletion with Existing Units",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify system prevents deletion of department with active units",
+      "preconditions": [
+        "Department 'Operations' exists with active status",
+        "Unit 'Logistics' exists under 'Operations' department"
+      ],
+      "steps": [
+        "Log in as admin user",
+        "Navigate to department 'Operations' deletion form"
+      ],
+      "expected_results": [
+        "System displays error 'Cannot delete department with active units'",
+        "Department 'Operations' remains active"
+      ]
+    }
+  ]
+}

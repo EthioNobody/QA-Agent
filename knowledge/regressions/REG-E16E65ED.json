@@ -1,0 +1,73 @@
+{
+  "regression_id": "REG-E16E65ED",
+  "bug_id": "BUG-E8EE2068",
+  "risk_areas": [
+    "Data Integrity",
+    "Hierarchy Validation",
+    "Parent-child relationship enforcement",
+    "Status propagation logic"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Hierarchy Validation Engine"
+  ],
+  "related_bug_patterns": [
+    "BUG-1D38BA0D",
+    "BUG-1F23E9BC",
+    "BUG-346FE3D1",
+    "BUG-412",
+    "BUG-5C37AB36",
+    "BUG-6A1EFC95",
+    "BUG-772AB57B",
+    "BUG-7EBE890D",
+    "BUG-890",
+    "BUG-91BC9193",
+    "BUG-9D9B1356",
+    "BUG-B4CB9540",
+    "BUG-B5E7B650",
+    "BUG-FE775A9D"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Active Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Validate hierarchy integrity rule preventing active child creation under inactive parent"
+    },
+    {
+      "title": "Cascading Deactivation of Parent Sector",
+      "priority": "High",
+      "reason": "Verify status propagation fails to deactivate child subsectors when parent is deactivated"
+    },
+    {
+      "title": "Orphaned Subsector Prevention",
+      "priority": "High",
+      "reason": "Ensure system blocks subsector creation when parent sector is deleted"
+    },
+    {
+      "title": "Inactive Parent with Active Child Validation",
+      "priority": "High",
+      "reason": "Check status inheritance enforcement for existing active child under inactive parent"
+    },
+    {
+      "title": "Concurrent Subsector Creation Under Inactive Parent",
+      "priority": "Medium",
+      "reason": "Validate concurrency controls prevent multiple active subsectors under inactive parent"
+    },
+    {
+      "title": "Cascading Activation of Parent Sector",
+      "priority": "High",
+      "reason": "Verify status propagation correctly activates child subsectors when parent is activated"
+    },
+    {
+      "title": "Subsector Creation with Inactive Parent",
+      "priority": "High",
+      "reason": "Validate system blocks subsector creation when parent sector is inactive"
+    },
+    {
+      "title": "Hierarchy Validation on Subsector Update",
+      "priority": "High",
+      "reason": "Ensure status propagation rules are enforced during subsector modification"
+    }
+  ]
+}

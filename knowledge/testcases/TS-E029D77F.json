@@ -1,0 +1,150 @@
+{
+  "suite_id": "TS-E029D77F",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department with Active Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of active department and active unit under it",
+      "preconditions": [
+        "User has admin privileges",
+        "No existing departments or units"
+      ],
+      "steps": [
+        "Create department with valid name and activate it",
+        "Create unit under the department and activate it"
+      ],
+      "expected_results": [
+        "Department is created and marked as active",
+        "Unit is created under active department and marked as active"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Attempt to create unit under inactive department",
+      "preconditions": [
+        "User has admin privileges",
+        "Department exists but is inactive"
+      ],
+      "steps": [
+        "Try to create unit under inactive department"
+      ],
+      "expected_results": [
+        "System prevents unit creation with error: 'Parent department must be active'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Test Maximum Hierarchy Depth",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify hierarchy depth limits",
+      "preconditions": [
+        "User has admin privileges",
+        "System has defined hierarchy depth limit (e.g., 5 levels)"
+      ],
+      "steps": [
+        "Create department chain with maximum allowed depth"
+      ],
+      "expected_results": [
+        "System allows creation of departments up to maximum depth",
+        "Attempt to create beyond limit results in error: 'Hierarchy depth exceeded'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Non-Admin User Creation Attempt",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for department creation",
+      "preconditions": [
+        "User has no admin privileges",
+        "System enforces role-based access"
+      ],
+      "steps": [
+        "Attempt to create department using non-admin account"
+      ],
+      "expected_results": [
+        "System denies creation with error: 'Access denied'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Parent Inactive/Child Active Enforcement",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify prevention of unit creation under inactive parent",
+      "preconditions": [
+        "User has admin privileges",
+        "Department exists but is inactive"
+      ],
+      "steps": [
+        "Attempt to create unit under inactive department"
+      ],
+      "expected_results": [
+        "System blocks creation with error: 'Parent must be active'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Parent Deactivation Status Propagation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify status propagation when parent is deactivated",
+      "preconditions": [
+        "User has admin privileges",
+        "Department with active unit exists"
+      ],
+      "steps": [
+        "Deactivate department",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "Unit status is automatically set to inactive",
+        "System logs status change event"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Orphan Prevention on Department Deletion",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify handling of units when parent department is deleted",
+      "preconditions": [
+        "User has admin privileges",
+        "Department with active units exists"
+      ],
+      "steps": [
+        "Delete department",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "Units are marked as orphans or reassigned to root",
+        "System logs deletion event with orphan records"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Concurrent Department Creation",
+      "type": "Concurrency",
+      "priority": "High",
+      "description": "Verify data consistency during parallel department creation",
+      "preconditions": [
+        "Multiple users have admin privileges",
+        "System allows concurrent operations"
+      ],
+      "steps": [
+        "Simulate 5 users creating departments simultaneously"
+      ],
+      "expected_results": [
+        "All departments are created without conflicts",
+        "System handles race conditions gracefully"
+      ]
+    }
+  ]
+}

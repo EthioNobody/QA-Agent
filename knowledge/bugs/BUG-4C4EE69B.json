@@ -1,0 +1,30 @@
+{
+  "bug_id": "BUG-4C4EE69B",
+  "bug_type": "Data Integrity",
+  "title": "Duplicate Records Created Without Validation",
+  "module": "Customer Management",
+  "severity": "High",
+  "priority": "High",
+  "summary": "The system allows creation of duplicate customer records despite unique constraints on customer identifiers.",
+  "preconditions": [
+    "User has create customer permissions",
+    "System has no active duplicate detection mechanism for customer IDs"
+  ],
+  "steps_to_reproduce": [
+    "Navigate to customer creation form",
+    "Enter existing customer ID with duplicate value",
+    "Submit form without validation"
+  ],
+  "expected_result": "System prevents creation of duplicate customer records and displays validation error",
+  "actual_result": "Duplicate customer record is created successfully",
+  "root_cause_hypothesis": [
+    "Missing validation checks for unique customer identifiers",
+    "Data persistence layer bypasses database constraints",
+    "Duplicate prevention logic not implemented in API endpoint"
+  ],
+  "affected_areas": [
+    "Customer data integrity",
+    "Reporting accuracy",
+    "Data deduplication processes"
+  ]
+}

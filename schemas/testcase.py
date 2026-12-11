@@ -1,14 +1,21 @@
-from pydantic import BaseModel
-from typing import List, Literal, Optional
+from pydantic import (
+    BaseModel,
+    Field
+)
+
+from typing import (
+    List,
+    Literal
+)
+
+import uuid
 
 
-class TestCase(BaseModel):
+#
+# Canonical Test Types
+#
 
-    id: str
-
-    title: str
-
-    type: Literal[
+TestType = Literal[
     "Positive",
     "Negative",
     "Boundary",
@@ -21,28 +28,105 @@ class TestCase(BaseModel):
     "Business Rule",
     "API",
     "Regression"
-    ]
-    
-    priority: Literal[
-        "Low",
-        "Medium",
-        "High",
-        "Critical"
-    ]
+]
+
+
+#
+# Canonical Priorities
+#
+
+PriorityType = Literal[
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+]
+
+
+#
+# Individual Test Case
+#
+
+class TestCase(
+    BaseModel
+):
+
+    id: str
+
+    title: str
+
+    type: TestType
+
+    priority: PriorityType
 
     description: str
 
-    preconditions: List[str]
+    preconditions: List[str] = Field(
+        default_factory=list
+    )
 
-    steps: List[str]
+    steps: List[str] = Field(
+        default_factory=list
+    )
 
-    expected_results: List[str]
+    expected_results: List[str] = Field(
+        default_factory=list
+    )
 
 
-class TestSuite(BaseModel):
+#
+# Test Suite
+#
 
-    suite_id: Optional[str] = None
+class TestSuite(
+    BaseModel
+):
+
+    suite_id: str = Field(
+
+        default_factory=lambda:
+
+        f"TS-{uuid.uuid4().hex[:8].upper()}"
+
+    )
 
     feature_name: str
 
-    test_cases: List[TestCase]
+    test_cases: List[TestCase] = Field(
+        default_factory=list
+    )
+
+
+#
+# Search Result View
+#
+
+class TestSuiteSummary(
+    BaseModel
+):
+
+    suite_id: str
+
+    feature_name: str
+
+    total_tests: int
+
+    positive_tests: int = 0
+
+    negative_tests: int = 0
+
+    boundary_tests: int = 0
+
+    security_tests: int = 0
+
+    accessibility_tests: int = 0
+
+    hierarchy_tests: int = 0
+
+    concurrency_tests: int = 0
+
+    data_integrity_tests: int = 0
+
+    api_tests: int = 0
+
+    regression_tests: int = 0

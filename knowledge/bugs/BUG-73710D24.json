@@ -1,0 +1,28 @@
+{
+  "bug_id": "BUG-73710D24",
+  "bug_type": "Data Integrity",
+  "title": "Orphaned Child Record Created Without Valid Parent",
+  "module": "Customer Management",
+  "severity": "High",
+  "priority": "High",
+  "summary": "When creating a child record without a valid parent, the system allows it, leading to an orphaned record.",
+  "preconditions": [
+    "User has create permissions for child records",
+    "Parent record exists but is inactive"
+  ],
+  "steps_to_reproduce": [
+    "Navigate to child record creation form",
+    "Attempt to create a child record without selecting a valid parent",
+    "Submit the form"
+  ],
+  "expected_result": "System prevents creation of orphaned records and prompts user to select a valid parent",
+  "actual_result": "Child record is created despite no valid parent relationship",
+  "root_cause_hypothesis": [
+    "Missing validation for parent existence before allowing child creation",
+    "Referential integrity constraints not enforced during child record creation"
+  ],
+  "affected_areas": [
+    "Data Integrity",
+    "Customer Management"
+  ]
+}

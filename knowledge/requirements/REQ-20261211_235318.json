@@ -1,0 +1,43 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "What defines a department's active/inactive status? Are there specific rules for status transitions?",
+    "How are hierarchy depth limits enforced? Are there restrictions on nested units?",
+    "What happens to units when a parent department is deactivated or deleted?"
+  ],
+  "assumptions": [
+    "Departments and units are the only hierarchical entities",
+    "Units cannot be created under inactive departments",
+    "Hierarchy depth is limited by system constraints"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation rules for units",
+    "Orphan prevention mechanisms when departments are deleted",
+    "Status propagation rules for units when parent status changes"
+  ],
+  "risks": [
+    {
+      "description": "Units created under inactive departments could violate hierarchy integrity",
+      "severity": "High"
+    },
+    {
+      "description": "Department deletion may leave units as orphans without proper reference handling",
+      "severity": "High"
+    },
+    {
+      "description": "Status propagation failures could create inconsistent active/inactive states",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Positive: Create active departments with active units",
+    "Negative: Attempt unit creation under inactive departments",
+    "Boundary: Test maximum hierarchy depth",
+    "Security: Validate admin-only creation permissions",
+    "Hierarchy: Verify parent-child status consistency",
+    "Data Integrity: Check for orphaned units after department deletion",
+    "Concurrency: Simulate parallel department/unit creation"
+  ],
+  "testability_score": 85,
+  "overall_risk": "High"
+}

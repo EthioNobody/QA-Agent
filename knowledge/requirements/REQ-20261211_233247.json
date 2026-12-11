@@ -1,0 +1,38 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "What defines 'Active' vs 'Inactive' states for departments?",
+    "How are hierarchical levels (e.g., nested departments) structured?",
+    "What happens to units when a department is deleted or deactivated?"
+  ],
+  "assumptions": [
+    "Departments can have multiple units",
+    "Unit ownership cannot be transferred between departments",
+    "Status propagation follows strict cascading rules"
+  ],
+  "missing_requirements": [
+    "Definition of 'Active/Inactive' state behavior",
+    "Handling of orphaned units during department deletion",
+    "Audit logging requirements for department/unit changes"
+  ],
+  "risks": [
+    {
+      "description": "Potential for orphaned units if parent department deletion isn't properly handled",
+      "severity": "Medium"
+    },
+    {
+      "description": "Status inheritance violations could lead to inconsistent data states",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child active/inactive states)",
+    "Data integrity (referential integrity, duplicate prevention)",
+    "Business rules (status propagation, cascading deactivation)",
+    "API behavior (department/unit creation/update/delete)",
+    "Security (authorization for admin actions)",
+    "Concurrency (multiple users creating units under same department)"
+  ],
+  "testability_score": 75,
+  "overall_risk": "Medium"
+}

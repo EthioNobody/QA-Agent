@@ -1,0 +1,66 @@
+{
+  "regression_id": "REG-7762BEC9",
+  "bug_id": "BUG-1D38BA0D",
+  "risk_areas": [
+    "Data Integrity",
+    "Hierarchy Validation",
+    "Parent-child relationship enforcement",
+    "Status propagation logic"
+  ],
+  "affected_modules": [
+    "Subsector Management",
+    "Sector Management",
+    "Data Integrity Engine"
+  ],
+  "related_bug_patterns": [
+    "BUG-412: Active child under inactive parent",
+    "BUG-890: Cascading activation failure",
+    "BUG-91BC9193",
+    "BUG-9D9B1356",
+    "BUG-B4CB9540",
+    "BUG-B5E7B650",
+    "BUG-FE775A9D"
+  ],
+  "regression_tests": [
+    {
+      "title": "Prevent Subsector Creation Under Inactive Sector",
+      "priority": "High",
+      "reason": "Validate hierarchy integrity checks during subsector creation"
+    },
+    {
+      "title": "Cascading Activation of Subsectors",
+      "priority": "High",
+      "reason": "Verify status propagation logic when parent sector is activated"
+    },
+    {
+      "title": "Orphaned Subsector Prevention",
+      "priority": "Medium",
+      "reason": "Ensure subsectors are invalidated when parent sector is deactivated"
+    },
+    {
+      "title": "Invalid Parent Status Validation",
+      "priority": "High",
+      "reason": "Check API endpoint enforces parent status validation"
+    },
+    {
+      "title": "Concurrent Subsector Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Test concurrency control for hierarchy integrity"
+    },
+    {
+      "title": "Data Persistence of Status Changes",
+      "priority": "Medium",
+      "reason": "Verify database layer enforces status propagation constraints"
+    },
+    {
+      "title": "Hierarchy Validation on Bulk Operations",
+      "priority": "High",
+      "reason": "Ensure batch processing doesn't create invalid parent-child relationships"
+    },
+    {
+      "title": "Audit Logging for Hierarchy Violations",
+      "priority": "Medium",
+      "reason": "Validate system logs attempted violations of hierarchy rules"
+    }
+  ]
+}

@@ -22,85 +22,141 @@ from agents.search_agent import (
     search_knowledge
 )
 
+from agents.semantic_search_agent import (
+    semantic_search
+)
+
+from agents.explorer_agent import (
+    explore_knowledge
+)
+
+from agents.rag_agent import (
+    ask_knowledge_base
+)
+
+from services.repository_service import (
+    Repository
+)
+
 from services.report_service import (
     save_json,
     timestamp
 )
 
+from services.knowledge_retriever import (
+    KnowledgeRetriever
+)
 
-# ==========================================
+
+def section(
+    title: str
+):
+
+    print()
+
+    print("=" * 60)
+
+    print(title)
+
+    print("=" * 60)
+
+    print()
+
+
+#
 # REQUIREMENT
-# ==========================================
+#
 
 requirement = """
-Federal admins can create sectors and subsectors.
+Hospital admins can create departments and units.
 
-Each sector can be Active or Inactive.
+Each department can be Active or Inactive.
 
-Each subsector belongs to exactly one sector.
+Each unit belongs to exactly one department.
 
-Subsectors should follow hierarchy rules and
+Units should follow hierarchy rules and
 must not violate parent-child integrity.
 """
 
-
-# ==========================================
-# REQUIREMENT ANALYSIS
-# ==========================================
+section(
+    "REQUIREMENT ANALYSIS"
+)
 
 analysis = analyze(
     requirement
 )
 
-print("\n=== REQUIREMENT ANALYSIS ===\n")
-
 print(
+
     analysis.model_dump_json(
         indent=2
     )
+
 )
 
 save_json(
+
     analysis.model_dump(),
-    f"reports/analyses/{timestamp()}_analysis.json"
+
+    f"reports/analyses/"
+
+    f"{timestamp()}_analysis.json"
+
 )
 
 save_json(
+
     analysis.model_dump(),
-    f"knowledge/requirements/REQ-{timestamp()}.json"
+
+    f"knowledge/requirements/"
+
+    f"REQ-{timestamp()}.json"
+
 )
 
+#
+# TESTS
+#
 
-# ==========================================
-# TEST CASE GENERATION
-# ==========================================
+section(
+    "TEST CASE GENERATION"
+)
 
 tests = generate(
     analysis.model_dump()
 )
 
-print("\n=== TEST CASES ===\n")
-
 print(
+
     tests.model_dump_json(
         indent=2
     )
+
 )
 
 save_json(
+
     tests.model_dump(),
-    f"reports/testcases/{timestamp()}_testcases.json"
+
+    f"reports/testcases/"
+
+    f"{timestamp()}_testcases.json"
+
 )
 
 save_json(
+
     tests.model_dump(),
-    f"knowledge/testcases/{tests.suite_id}.json"
+
+    f"knowledge/testcases/"
+
+    f"{tests.suite_id}.json"
+
 )
 
-
-# ==========================================
-# BUG SIMULATION
-# ==========================================
+#
+# BUG
+#
 
 bug_data = """
 Module: Subsector Management
@@ -118,106 +174,325 @@ Severity:
 High
 """
 
-
-# ==========================================
-# BUG REPORT
-# ==========================================
+section(
+    "BUG REPORT"
+)
 
 bug = create_bug(
     bug_data
 )
 
-print("\n=== BUG REPORT ===\n")
-
 print(
+
     bug.model_dump_json(
         indent=2
     )
+
 )
 
 save_json(
+
     bug.model_dump(),
-    f"reports/bugs/{timestamp()}_bug.json"
+
+    f"reports/bugs/"
+
+    f"{timestamp()}_bug.json"
+
 )
 
 save_json(
+
     bug.model_dump(),
-    f"knowledge/bugs/{bug.bug_id}.json"
+
+    f"knowledge/bugs/"
+
+    f"{bug.bug_id}.json"
+
 )
 
+#
+# KNOWLEDGE
+#
 
-# ==========================================
-# KNOWLEDGE RETRIEVAL
-# ==========================================
+section(
+    "KNOWLEDGE INSIGHT"
+)
 
-knowledge = find_related_knowledge(
-    bug.model_dump()
+knowledge = (
+
+    find_related_knowledge(
+
+        bug.model_dump()
+
+    )
+
 )
 
 print(
-    f"\nHistorical occurrences: "
-    f"{knowledge.occurrence_count}\n"
+
+    f"Historical occurrences: "
+
+    f"{knowledge.occurrence_count}"
+
 )
 
-print("\n=== KNOWLEDGE INSIGHT ===\n")
+print()
 
 print(
+
     knowledge.model_dump_json(
         indent=2
     )
-)
 
-# Optional persistence
+)
 
 save_json(
+
     knowledge.model_dump(),
-    f"reports/knowledge/{timestamp()}_insight.json"
+
+    f"reports/knowledge/"
+
+    f"{timestamp()}_insight.json"
+
 )
 
+#
+# REGRESSION
+#
 
-# ==========================================
-# REGRESSION GENERATION
-# ==========================================
+section(
+    "REGRESSION SUITE"
+)
 
 regression = generate_regression(
-    bug=bug.model_dump(),
-    knowledge=knowledge.model_dump()
+
+    bug=
+    bug.model_dump(),
+
+    knowledge=
+    knowledge.model_dump()
+
 )
 
-print("\n=== REGRESSION SUITE ===\n")
-
 print(
+
     regression.model_dump_json(
         indent=2
     )
+
 )
 
 save_json(
+
     regression.model_dump(),
-    f"reports/regressions/{timestamp()}_regression.json"
+
+    f"reports/regressions/"
+
+    f"{timestamp()}_regression.json"
+
 )
 
 save_json(
+
     regression.model_dump(),
-    f"knowledge/regressions/{regression.regression_id}.json"
+
+    f"knowledge/regressions/"
+
+    f"{regression.regression_id}.json"
+
 )
 
-results = search_knowledge(
-    "Hierarchy"
+#
+# SEARCH
+#
+
+section(
+    "KEYWORD SEARCH"
+)
+
+search_results = (
+
+    search_knowledge(
+
+        "Hierarchy"
+
+    )
+
 )
 
 print(
-    "\n=== SEARCH RESULTS ===\n"
-)
 
-print(
-    results.model_dump_json(
+    search_results
+    .model_dump_json(
         indent=2
     )
+
 )
 
-# ==========================================
-# COMPLETE
-# ==========================================
+#
+# SEMANTIC SEARCH
+#
 
-print("\n=== QA PIPELINE COMPLETE ===")
+section(
+    "SEMANTIC SEARCH"
+)
+
+semantic_results = (
+
+    semantic_search(
+
+        "status inheritance issue"
+
+    )
+
+)
+
+print(
+
+    semantic_results
+    .model_dump_json(
+        indent=2
+    )
+
+)
+
+#
+# EXPLORER
+#
+
+section(
+    "KNOWLEDGE EXPLORER"
+)
+
+explorer = (
+
+    explore_knowledge(
+
+        "Hierarchy"
+
+    )
+
+)
+
+print(
+
+    explorer
+    .model_dump_json(
+        indent=2
+    )
+
+)
+
+#
+# KNOWLEDGE RETRIEVER
+#
+
+section(
+    "KNOWLEDGE RETRIEVER"
+)
+
+artifacts = (
+
+    KnowledgeRetriever
+    .get_full_knowledge()
+
+)
+
+print(
+
+    {
+        key: len(value)
+
+        for key, value
+
+        in artifacts.items()
+    }
+
+)
+
+#
+# RAG
+#
+
+section(
+    "RAG QUESTION"
+)
+
+rag = (
+
+    ask_knowledge_base(
+
+        "What hierarchy problems have occurred before?"
+
+    )
+
+)
+
+print(
+    rag.answer
+)
+
+#
+# REPOSITORY SUMMARY
+#
+
+section(
+    "REPOSITORY SUMMARY"
+)
+
+print(
+
+    {
+
+        "requirements":
+            len(
+                Repository
+                .load_requirements()
+            ),
+
+        "testcases":
+            len(
+                Repository
+                .load_testcases()
+            ),
+
+        "bugs":
+            len(
+                Repository
+                .load_bugs()
+            ),
+
+        "regressions":
+            len(
+                Repository
+                .load_regressions()
+            )
+
+    }
+
+)
+
+from services.meta_service import (
+    MetaService
+)
+
+metadata = (
+    MetaService
+    .build_metadata()
+)
+
+save_json(
+
+    metadata,
+
+    "knowledge/meta.json"
+
+)
+
+print(
+    metadata
+)
+
+section(
+    "QA PLATFORM COMPLETE"
+)

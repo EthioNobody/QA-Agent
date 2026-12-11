@@ -10,7 +10,22 @@ from services.taxonomy_service import (
     TaxonomyService
 )
 
+from services.repository_service import (
+    Repository
+)
+
+
 class KnowledgeRetriever:
+
+    @staticmethod
+    def get_full_knowledge():
+
+        return (
+
+            Repository
+            .load_all_artifacts()
+
+        )
 
     @staticmethod
     def retrieve_artifact(

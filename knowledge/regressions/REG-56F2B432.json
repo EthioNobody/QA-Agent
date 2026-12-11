@@ -1,0 +1,56 @@
+{
+  "regression_id": "REG-56F2B432",
+  "bug_id": "BUG-4C4EE69B",
+  "risk_areas": [
+    "Customer Data Integrity",
+    "Data Deduplication Processes",
+    "Reporting Accuracy"
+  ],
+  "affected_modules": [
+    "Customer Management"
+  ],
+  "related_bug_patterns": [
+    "BUG-412: Cascading Activation Failure",
+    "BUG-890: Cascading Activation Failure",
+    "BUG-412: Active Child Under Inactive Parent",
+    "Inactive Parent Hierarchy Violations",
+    "Persistent Failure To Enforce Status Propagation Constraints In Api Endpoints"
+  ],
+  "regression_tests": [
+    {
+      "title": "Validate Duplicate Customer ID Prevention",
+      "priority": "High",
+      "reason": "Prevents duplicate records via validation checks as per BUG-4C4EE69B"
+    },
+    {
+      "title": "Check Database Constraint Enforcement",
+      "priority": "High",
+      "reason": "Verifies data persistence layer enforces unique constraints (BUG-4C4EE69B)"
+    },
+    {
+      "title": "API Endpoint Duplicate Validation Test",
+      "priority": "High",
+      "reason": "Ensures API endpoint implements duplicate prevention logic (BUG-4C4EE69B)"
+    },
+    {
+      "title": "Cascading Activation Validation",
+      "priority": "Medium",
+      "reason": "Related to BUG-890: Cascading activation failure patterns"
+    },
+    {
+      "title": "Orphaned Record Prevention Check",
+      "priority": "High",
+      "reason": "Addresses parent-child relationship enforcement failures (BUG-115)"
+    },
+    {
+      "title": "Status Propagation Constraint Test",
+      "priority": "Medium",
+      "reason": "Prevents status propagation bypasses (BUG-9D9B1356)"
+    },
+    {
+      "title": "Reporting Accuracy Verification",
+      "priority": "High",
+      "reason": "Ensures data deduplication processes are intact (BUG-4C4EE69B)"
+    }
+  ]
+}

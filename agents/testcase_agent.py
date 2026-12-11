@@ -1,46 +1,108 @@
-from uuid import uuid4
+from agents.base_agent import (
+    BaseAgent
+)
 
-from agents.base_agent import BaseAgent
-from schemas.testcase import TestSuite
+from schemas.testcase import (
+    TestSuite
+)
 
+from services.taxonomy_service import (
+    TaxonomyService
+)
 
-class TestCaseAgent(BaseAgent):
+print(
+    "LOADED NEW TESTCASE AGENT"
+)
 
-    prompt_file = "prompts/testcase.txt"
+class TestCaseAgent(
+    BaseAgent
+):
 
+    def __init__(
+        self
+    ):
 
-def generate(analysis) -> TestSuite:
+        super().__init__(
+            "testcase.txt"
+        )
 
-    agent = TestCaseAgent()
+    def generate(
+        self,
+        analysis
+    ):
 
-    result = agent.invoke(
-        analysis=analysis
-    )
+        result = self.invoke(
+            analysis=analysis
+        )
 
-    # Normalize AI output before validation
-    for test_case in result.get("test_cases", []):
+        for case in result.get(
+            "test_cases",
+            []
+        ):
 
-        if "type" in test_case:
+            case["type"] = (
 
-            test_case["type"] = (
-                test_case["type"]
-                .replace("_", " ")
-                .title()
+                TaxonomyService
+                .normalize_test_type(
+
+                    case.get(
+                        "type",
+                        ""
+                    )
+
+                )
+
             )
 
-        if "priority" in test_case:
+            case["priority"] = (
 
-            test_case["priority"] = (
-                test_case["priority"]
-                .title()
+                TaxonomyService
+                .normalize_priority(
+
+                    case.get(
+                        "priority",
+                        ""
+                    )
+
+                )
+
             )
 
-    suite = TestSuite.model_validate(
-        result
-    )
+            case.setdefault(
+                "preconditions",
+                []
+            )
 
-    suite.suite_id = (
-        f"TS-{uuid4().hex[:8].upper()}"
-    )
+            case.setdefault(
+                "steps",
+                []
+            )
 
-    return suite
+            case.setdefault(
+                "expected_results",
+                []
+            )
+
+        return (
+
+            TestSuite
+            .model_validate(
+                result
+            )
+
+        )
+
+
+_agent = TestCaseAgent()
+
+
+def generate(
+    analysis
+):
+
+    return (
+        _agent.generate(
+            analysis
+        )
+    )
+    

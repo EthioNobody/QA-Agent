@@ -1,0 +1,171 @@
+{
+  "suite_id": "TS-0708E1EA",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department and Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify unit inherits parent department active status",
+      "preconditions": [
+        "System has no existing departments"
+      ],
+      "steps": [
+        "Create department with status 'Active'",
+        "Create unit under the active department"
+      ],
+      "expected_results": [
+        "Unit is created with status 'Active'"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify creation restriction for units under inactive departments",
+      "preconditions": [
+        "System has a department with status 'Inactive'"
+      ],
+      "steps": [
+        "Attempt to create unit under inactive department"
+      ],
+      "expected_results": [
+        "System rejects unit creation with error: 'Parent department must be active'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Deactivate Department and Check Unit Status",
+      "type": "Boundary",
+      "priority": "High",
+      "description": "Verify cascading deactivation behavior",
+      "preconditions": [
+        "System has active department with existing units"
+      ],
+      "steps": [
+        "Deactivate department",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "Units remain active with status 'Active'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Delete Department and Check Unit Orphan Status",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify orphan prevention during department deletion",
+      "preconditions": [
+        "System has department with existing units"
+      ],
+      "steps": [
+        "Attempt to delete department with units"
+      ],
+      "expected_results": [
+        "System prevents deletion with error: 'Cannot delete department with active units'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Admin User Creates Unit",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify authorization for unit creation",
+      "preconditions": [
+        "Non-admin user is logged in"
+      ],
+      "steps": [
+        "Attempt to create unit under department"
+      ],
+      "expected_results": [
+        "System denies creation with error: 'Unauthorized to create units'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Screen Reader Compatibility",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify hierarchy navigation for screen readers",
+      "preconditions": [
+        "Screen reader is active"
+      ],
+      "steps": [
+        "Navigate department/unit hierarchy"
+      ],
+      "expected_results": [
+        "Screen reader announces parent-child relationships correctly"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Cascading Activation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify units activate when parent department is activated",
+      "preconditions": [
+        "System has inactive department with units"
+      ],
+      "steps": [
+        "Activate department",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "Units are automatically activated with status 'Active'"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Orphaned Unit After Parent Deletion",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify orphan prevention during parent deletion",
+      "preconditions": [
+        "System has department with units"
+      ],
+      "steps": [
+        "Delete department",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "Units remain in system with status 'Orphaned'"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Duplicate Unit Creation",
+      "type": "Data Integrity",
+      "priority": "Medium",
+      "description": "Verify duplicate prevention for units",
+      "preconditions": [
+        "System has unit with same name under department"
+      ],
+      "steps": [
+        "Create duplicate unit with same name"
+      ],
+      "expected_results": [
+        "System rejects creation with error: 'Duplicate unit name'"
+      ]
+    },
+    {
+      "id": "TC010",
+      "title": "Concurrent Unit Creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify concurrency handling for unit creation",
+      "preconditions": [
+        "Two users log in simultaneously"
+      ],
+      "steps": [
+        "User 1 creates unit",
+        "User 2 creates unit with same name"
+      ],
+      "expected_results": [
+        "Second creation is rejected with duplicate error"
+      ]
+    }
+  ]
+}

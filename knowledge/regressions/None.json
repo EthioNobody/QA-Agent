@@ -1,0 +1,72 @@
+{
+  "regression_id": null,
+  "bug_id": "BUG-F1E22536",
+  "risk_areas": [
+    "Data Integrity",
+    "Hierarchy Validation",
+    "Parent-Child Relationship Enforcement",
+    "Status Propagation Logic"
+  ],
+  "affected_modules": [
+    "Hierarchy Management",
+    "Subsector Management",
+    "Data Management Module"
+  ],
+  "related_bug_patterns": [
+    "BUG-1D38BA0D",
+    "BUG-1F23E9BC",
+    "BUG-346FE3D1",
+    "BUG-5C37AB36",
+    "BUG-6A1EFC95",
+    "BUG-772AB57B",
+    "BUG-7EBE890D",
+    "BUG-91BC9193",
+    "BUG-9D9B1356",
+    "BUG-B4CB9540",
+    "BUG-B5E7B650",
+    "BUG-E8EE2068",
+    "BUG-FE775A9D"
+  ],
+  "regression_tests": [
+    {
+      "title": "Validate Child Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Prevents active child records from being created under inactive parents (BUG-F1E22536, BUG-1D38BA0D)"
+    },
+    {
+      "title": "Test Status Propagation During Child Creation",
+      "priority": "High",
+      "reason": "Ensures status validation is enforced during parent-child relationships (BUG-7EBE890D, BUG-5C37AB36)"
+    },
+    {
+      "title": "Verify Referential Integrity After Parent Deactivation",
+      "priority": "High",
+      "reason": "Prevents orphaned records and maintains hierarchy constraints (BUG-890, BUG-9D9B1356)"
+    },
+    {
+      "title": "Check Cascading Deactivation Behavior",
+      "priority": "Medium",
+      "reason": "Validates status inheritance rules across hierarchical structures (BUG-890, BUG-772AB57B)"
+    },
+    {
+      "title": "Validate Parent Status Validation in API Endpoints",
+      "priority": "High",
+      "reason": "Prevents bypasses in hierarchy integrity checks (BUG-7Ebe890D, BUG-91BC9193)"
+    },
+    {
+      "title": "Test Child Creation Restrictions on Inactive Parents",
+      "priority": "High",
+      "reason": "Enforces hierarchy validation during record creation (BUG-FE775A9D, BUG-B5E7B650)"
+    },
+    {
+      "title": "Verify Error Handling for Invalid Parent Status",
+      "priority": "Medium",
+      "reason": "Ensures proper feedback for hierarchy violations (BUG-412, BUG-9D9B1356)"
+    },
+    {
+      "title": "Check Workflow Consistency During Status Transitions",
+      "priority": "High",
+      "reason": "Maintains workflow validation across parent-child relationships (BUG-Fe775A9D, BUG-772AB57B)"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "Are units automatically marked as inactive when their parent department is deactivated?",
+    "What happens to units when a department is deleted?",
+    "Are there restrictions on creating units under inactive departments?"
+  ],
+  "assumptions": [
+    "Units inherit the active status of their parent department unless explicitly overridden.",
+    "Referential integrity is enforced between departments and units.",
+    "Hierarchy validation occurs during unit creation."
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior for units",
+    "Rules for unit creation under inactive departments",
+    "Handling of orphaned units when departments are deleted"
+  ],
+  "risks": [
+    {
+      "description": "Orphaned units if department deletion isn't properly handled",
+      "severity": "Medium"
+    },
+    {
+      "description": "Inconsistent status between parent departments and child units",
+      "severity": "High"
+    },
+    {
+      "description": "Potential for duplicate units under the same department",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status consistency)",
+    "Data integrity (referential integrity, orphan prevention)",
+    "Business rules (status inheritance, creation restrictions)",
+    "API behavior (department/unit CRUD operations)",
+    "Concurrency testing (simultaneous department/unit creation)",
+    "Security testing (admin authorization for creation)",
+    "Boundary testing (maximum units per department)"
+  ],
+  "testability_score": 75,
+  "overall_risk": "High"
+}

@@ -1,18 +1,11 @@
-from pydantic import BaseModel
-from typing import List
+from pydantic import (
+    BaseModel,
+    Field
+)
 
-
-class RetrievedContext(
-    BaseModel
-):
-
-    artifact_id: str
-
-    artifact_type: str
-
-    similarity_score: float
-
-    content: str
+from typing import (
+    List
+)
 
 
 class RAGResponse(
@@ -21,16 +14,22 @@ class RAGResponse(
 
     question: str
 
-    contexts: List[
-        RetrievedContext
-    ]
-
     answer: str
 
-    root_causes: List[
-        str
-    ]
+    confidence: float = 0.0
 
-    related_artifacts: List[
-        str
-    ]
+    artifacts_used: List[str] = Field(
+        default_factory=list
+    )
+
+    root_causes: List[str] = Field(
+        default_factory=list
+    )
+
+    affected_modules: List[str] = Field(
+        default_factory=list
+    )
+
+    risk_areas: List[str] = Field(
+        default_factory=list
+    )
