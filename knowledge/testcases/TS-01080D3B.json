@@ -1,0 +1,183 @@
+{
+  "suite_id": "TS-01080D3B",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create valid department and unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify successful creation of department and unit with valid data",
+      "preconditions": [
+        "Admin user is logged in",
+        "No existing departments with same name"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Enter valid department name and description",
+        "Submit form",
+        "Navigate to unit creation form",
+        "Select parent department and enter valid unit details",
+        "Submit form"
+      ],
+      "expected_results": [
+        "Department is created with active status",
+        "Unit is created under parent department with active status"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create department with duplicate name",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify duplicate department name validation",
+      "preconditions": [
+        "Existing department with name 'HR'",
+        "Admin user is logged in"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Enter name 'HR' and description",
+        "Submit form"
+      ],
+      "expected_results": [
+        "System displays error message 'Department name already exists'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Maximum units per department",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify unit creation limit per department",
+      "preconditions": [
+        "Department with name 'Engineering' exists",
+        "Admin user is logged in"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select parent department 'Engineering'",
+        "Create 50 units sequentially"
+      ],
+      "expected_results": [
+        "System allows creation of 50 units",
+        "Attempt to create 51st unit results in error 'Maximum units exceeded'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Unauthorized department creation",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify access control for department creation",
+      "preconditions": [
+        "Non-admin user is logged in",
+        "No existing departments with name 'Finance'"
+      ],
+      "steps": [
+        "Navigate to department creation form",
+        "Enter name 'Finance' and description",
+        "Submit form"
+      ],
+      "expected_results": [
+        "System displays error 'Access denied: Only admins can create departments'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Active parent creates active child",
+      "type": "Hierarchy",
+      "priority": "Medium",
+      "description": "Verify status inheritance for active parent",
+      "preconditions": [
+        "Department 'Sales' exists with active status",
+        "Admin user is logged in"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select parent department 'Sales'",
+        "Create new unit",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "New unit is created with active status"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Inactive parent creates active child",
+      "type": "Hierarchy",
+      "priority": "Medium",
+      "description": "Verify status inheritance for inactive parent",
+      "preconditions": [
+        "Department 'Marketing' exists with inactive status",
+        "Admin user is logged in"
+      ],
+      "steps": [
+        "Navigate to unit creation form",
+        "Select parent department 'Marketing'",
+        "Create new unit",
+        "Check unit status"
+      ],
+      "expected_results": [
+        "System displays error 'Parent department must be active to create child'"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Concurrent department creation",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify concurrency handling for department creation",
+      "preconditions": [
+        "Two users logged in with admin privileges",
+        "No existing departments with name 'IT'"
+      ],
+      "steps": [
+        "User 1: Navigate to department creation form, enter 'IT' and submit",
+        "User 2: Navigate to department creation form, enter 'IT' and submit"
+      ],
+      "expected_results": [
+        "User 1's department is created successfully",
+        "User 2 receives error 'Department name already exists'"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Unit persistence after parent deletion",
+      "type": "Data Persistence",
+      "priority": "High",
+      "description": "Verify data integrity after parent department deletion",
+      "preconditions": [
+        "Department 'Finance' exists with active status",
+        "Unit 'Accounting' exists under 'Finance'",
+        "Admin user is logged in"
+      ],
+      "steps": [
+        "Delete department 'Finance'",
+        "Verify unit 'Accounting' existence"
+      ],
+      "expected_results": [
+        "Unit 'Accounting' remains in system with status 'Orphaned'"
+      ]
+    },
+    {
+      "id": "TC009",
+      "title": "Unit accessibility for screen readers",
+      "type": "Accessibility",
+      "priority": "Medium",
+      "description": "Verify units are accessible to screen readers",
+      "preconditions": [
+        "Unit 'HR' exists under department 'HR'",
+        "Screen reader software is active"
+      ],
+      "steps": [
+        "Navigate to unit 'HR' record",
+        "Use screen reader to read unit details"
+      ],
+      "expected_results": [
+        "Screen reader announces unit name, department, and status correctly"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "bug_id": null,
+  "bug_type": "Hierarchy",
+  "title": "Child Record Created Under Inactive Parent",
+  "module": "Data Management Module",
+  "severity": "High",
+  "priority": "High",
+  "summary": "System allows creation of child records under inactive parent records, violating hierarchy integrity rules.",
+  "preconditions": [
+    "User is authenticated and has create permissions for child records",
+    "Parent record exists in inactive state",
+    "User navigates to child record creation interface"
+  ],
+  "steps_to_reproduce": [
+    "Log in as authorized user",
+    "Locate existing parent record and mark as inactive",
+    "Attempt to create new child record linked to inactive parent",
+    "Submit creation request"
+  ],
+  "expected_result": "System prevents creation of child record under inactive parent and displays validation error",
+  "actual_result": "Child record is successfully created under inactive parent without validation error",
+  "root_cause_hypothesis": [
+    "Missing validation check for parent status during child creation",
+    "Insufficient hierarchy integrity enforcement in business rules",
+    "Incorrect status propagation logic for parent-child relationships"
+  ],
+  "affected_areas": [
+    "Data integrity",
+    "Hierarchy validation",
+    "Workflow consistency"
+  ]
+}

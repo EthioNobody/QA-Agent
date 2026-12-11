@@ -1,6 +1,6 @@
-from uuid import uuid4
-
-from agents.base_agent import BaseAgent
+from agents.base_agent import (
+    BaseAgent
+)
 
 from schemas.regression import (
     RegressionSuite
@@ -11,32 +11,54 @@ class RegressionAgent(
     BaseAgent
 ):
 
-    prompt_file = (
-        "prompts/regression.txt"
-    )
+    def __init__(
+        self
+    ):
+
+        super().__init__(
+            "regression.txt"
+        )
+
+    def generate(
+        self,
+        bug,
+        knowledge
+    ):
+
+        result = self.invoke(
+
+            bug=bug,
+
+            knowledge=knowledge
+
+        )
+
+        return (
+
+            RegressionSuite
+            .model_validate(
+                result
+            )
+
+        )
+
+
+_agent = RegressionAgent()
 
 
 def generate_regression(
     bug,
     knowledge
-) -> RegressionSuite:
+):
 
-    agent = RegressionAgent()
+    return (
 
-    result = agent.invoke(
+        _agent.generate(
 
-        bug=bug,
+            bug,
 
-        knowledge=knowledge
+            knowledge
+
+        )
 
     )
-
-    suite = RegressionSuite.model_validate(
-        result
-    )
-
-    suite.regression_id = (
-        f"REG-{uuid4().hex[:8].upper()}"
-    )
-
-    return suite

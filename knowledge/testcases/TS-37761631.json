@@ -1,0 +1,156 @@
+{
+  "suite_id": "TS-37761631",
+  "feature_name": "Department and Unit Management",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "title": "Create Active Department and Unit",
+      "type": "Positive",
+      "priority": "High",
+      "description": "Verify creation of active department and unit with valid hierarchy",
+      "preconditions": [
+        "System has no existing departments or units"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Create department with name 'IT' and active status",
+        "Create unit under 'IT' department with name 'Dev Team'"
+      ],
+      "expected_results": [
+        "Department 'IT' is created with active status",
+        "Unit 'Dev Team' is created under 'IT' department with active status"
+      ]
+    },
+    {
+      "id": "TC002",
+      "title": "Create Unit Under Inactive Department",
+      "type": "Negative",
+      "priority": "High",
+      "description": "Verify system prevents creation of unit under inactive department",
+      "preconditions": [
+        "Department 'HR' exists with inactive status"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Attempt to create unit under 'HR' department with name 'Recruiting'"
+      ],
+      "expected_results": [
+        "System displays error message 'Parent department must be active'"
+      ]
+    },
+    {
+      "id": "TC003",
+      "title": "Test Maximum Hierarchy Depth",
+      "type": "Boundary",
+      "priority": "Medium",
+      "description": "Verify system handles maximum hierarchy depth (5 levels)",
+      "preconditions": [
+        "System allows hierarchy depth up to 5 levels"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Create department level 1",
+        "Create department level 2 under level 1",
+        "Create department level 3 under level 2",
+        "Create department level 4 under level 3",
+        "Create department level 5 under level 4"
+      ],
+      "expected_results": [
+        "Department level 5 is successfully created",
+        "Attempt to create department level 6 returns error 'Hierarchy depth exceeded'"
+      ]
+    },
+    {
+      "id": "TC004",
+      "title": "Admin Status Change Permissions",
+      "type": "Security",
+      "priority": "High",
+      "description": "Verify only admins can modify department/unit status",
+      "preconditions": [
+        "Regular user account exists",
+        "Department 'Finance' exists with active status"
+      ],
+      "steps": [
+        "Log in as regular user",
+        "Attempt to deactivate 'Finance' department"
+      ],
+      "expected_results": [
+        "System displays error 'User does not have permission to modify department status'"
+      ]
+    },
+    {
+      "id": "TC005",
+      "title": "Referential Integrity on Department Deletion",
+      "type": "Data Integrity",
+      "priority": "High",
+      "description": "Verify units are handled properly when parent department is deleted",
+      "preconditions": [
+        "Department 'Marketing' exists with active status",
+        "Unit 'Marketing Team' exists under 'Marketing'"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Attempt to delete 'Marketing' department"
+      ],
+      "expected_results": [
+        "System prevents deletion and displays message 'Cannot delete department with active units'"
+      ]
+    },
+    {
+      "id": "TC006",
+      "title": "Concurrent Status Changes to Parent Department",
+      "type": "Concurrency",
+      "priority": "Medium",
+      "description": "Verify system handles concurrent status changes to parent department",
+      "preconditions": [
+        "Two test users with edit permissions",
+        "Department 'Sales' exists with active status"
+      ],
+      "steps": [
+        "User 1 attempts to deactivate 'Sales' department",
+        "User 2 attempts to deactivate 'Sales' department simultaneously"
+      ],
+      "expected_results": [
+        "Only one deactivation is successful",
+        "Second user receives error 'Department status change conflict'"
+      ]
+    },
+    {
+      "id": "TC007",
+      "title": "Cascading Deactivation Propagation",
+      "type": "Hierarchy",
+      "priority": "High",
+      "description": "Verify units are automatically deactivated when parent department is deactivated",
+      "preconditions": [
+        "Department 'Engineering' exists with active status",
+        "Unit 'QA Team' exists under 'Engineering'"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Deactivate 'Engineering' department"
+      ],
+      "expected_results": [
+        "Unit 'QA Team' is automatically deactivated",
+        "System logs cascading deactivation event"
+      ]
+    },
+    {
+      "id": "TC008",
+      "title": "Duplicate Unit Prevention",
+      "type": "Data Integrity",
+      "priority": "Medium",
+      "description": "Verify system prevents creation of duplicate units",
+      "preconditions": [
+        "Department 'IT' exists with active status",
+        "Unit 'Dev Team' exists under 'IT'"
+      ],
+      "steps": [
+        "Log in as admin",
+        "Attempt to create unit 'Dev Team' under 'IT' department"
+      ],
+      "expected_results": [
+        "System displays error 'Unit name already exists under this department'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "How does department status (active/inactive) affect unit status inheritance?",
+    "What happens to units when a department is deleted or deactivated?"
+  ],
+  "assumptions": [
+    "Units cannot be created under inactive departments",
+    "Department status changes propagate to child units",
+    "Units must be explicitly reassigned when parent department status changes"
+  ],
+  "missing_requirements": [
+    "Status inheritance rules for units",
+    "Behavior when parent department is deleted",
+    "Validation rules for unit-parent relationships"
+  ],
+  "risks": [
+    {
+      "description": "Units may be created under inactive departments violating hierarchy rules",
+      "severity": "Medium"
+    },
+    {
+      "description": "Data integrity risks if parent-child relationships are not properly enforced",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Positive: Create active department \u2192 create active unit",
+    "Negative: Create unit under inactive department",
+    "Boundary: Maximum number of units per department",
+    "Hierarchy: Parent status change propagation",
+    "Cascading: Deactivate department \u2192 verify unit status",
+    "Referential Integrity: Delete department \u2192 check unit handling",
+    "Security: Authorization for department/unit creation",
+    "Data Persistence: Verify unit-department relationships are stored correctly"
+  ],
+  "testability_score": 85,
+  "overall_risk": "High"
+}

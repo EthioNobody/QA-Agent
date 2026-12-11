@@ -1,15 +1,35 @@
 from pathlib import Path
 
 
-def load_prompt(path: str) -> str:
-    return Path(path).read_text(
+PROMPTS_DIR = Path(
+    "prompts"
+)
+
+
+def load_prompt(
+    filename: str
+):
+
+    path = (
+        PROMPTS_DIR
+        / filename
+    )
+
+    return path.read_text(
         encoding="utf-8"
     )
 
 
-def load_qa_rules() -> str:
-    return Path(
-        "prompts/qa_rules.txt"
-    ).read_text(
+def load_qa_rules():
+
+    path = (
+
+        PROMPTS_DIR
+
+        / "qa_rules.txt"
+
+    )
+
+    return path.read_text(
         encoding="utf-8"
     )

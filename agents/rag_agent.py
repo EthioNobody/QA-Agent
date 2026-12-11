@@ -1,23 +1,13 @@
-from pathlib import Path
-
 from schemas.rag import (
     RAGResponse
 )
 
-from services.context_builder import (
-    build_context
+from services.repository_service import (
+    Repository
 )
 
-from services.knowledge_retriever import (
-    KnowledgeRetriever
-)
-
-from services.rag_context_service import (
-    RAGContextService
-)
-
-from services.ollama_service import (
-    OllamaService
+from services.knowledge_insight_builder import (
+    KnowledgeInsightBuilder
 )
 
 
@@ -26,96 +16,105 @@ class RAGAgent:
     @staticmethod
     def ask(
         question: str
-    ) -> RAGResponse:
+    ):
 
-        #
-        # Retrieval
-        #
-
-        contexts = (
-            build_context(
-                question
-            )
+        bugs = (
+            Repository.load_bugs()
         )
 
-        artifact_ids = [
+        regressions = (
+            Repository.load_regressions()
+        )
 
-            context.artifact_id
-
-            for context
-
-            in contexts
-
-        ]
-
-        #
-        # Knowledge Enrichment
-        #
-
-        artifacts = (
-
-            KnowledgeRetriever
-            .retrieve_artifacts(
-                artifact_ids
-            )
-
+        tests = (
+            Repository.load_testcases()
         )
 
         knowledge = (
 
-            KnowledgeRetriever
-            .summarize_knowledge(
-                artifacts
-            )
-
-        )
-
-        #
-        # Context Assembly
-        #
-
-        context_text = (
-
-            RAGContextService
+            KnowledgeInsightBuilder
             .build(
-                artifact_ids
+
+                bugs,
+
+                regressions,
+
+                tests
+
             )
 
         )
 
-        #
-        # Prompt
-        #
+        answer_parts = []
 
-        prompt_template = Path(
-            "prompts/rag.txt"
-        ).read_text(
-            encoding="utf-8"
-        )
+        if knowledge.occurrence_count:
 
-        prompt = (
+            answer_parts.append(
 
-            prompt_template
-            .replace(
-                "{question}",
-                question
-            )
-            .replace(
-                "{context}",
-                context_text
+                f"Found "
+
+                f"{knowledge.occurrence_count} "
+
+                f"similar historical bugs."
+
             )
 
-        )
+        if knowledge.root_causes:
 
-        #
-        # LLM Synthesis
-        #
+            answer_parts.append(
 
-        answer = (
+                "Common root causes include: "
 
-            OllamaService.generate(
-                prompt
+                +
+
+                ", ".join(
+
+                    knowledge.root_causes[:5]
+
+                )
+
+                + "."
+
             )
+
+        if knowledge.affected_modules:
+
+            answer_parts.append(
+
+                "Frequently affected modules: "
+
+                +
+
+                ", ".join(
+
+                    knowledge.affected_modules
+
+                )
+
+                + "."
+
+            )
+
+        if knowledge.risk_areas:
+
+            answer_parts.append(
+
+                "Primary risk areas: "
+
+                +
+
+                ", ".join(
+
+                    knowledge.risk_areas[:5]
+
+                )
+
+                + "."
+
+            )
+
+        answer = " ".join(
+            answer_parts
         )
 
         return RAGResponse(
@@ -123,20 +122,30 @@ class RAGAgent:
             question=
             question,
 
-            contexts=
-            contexts,
-
             answer=
             answer,
 
-            root_causes=
-            knowledge.get(
-                "root_causes",
-                []
-            ),
+            confidence=
+            0.90,
 
-            related_artifacts=
-            artifact_ids
+            artifacts_used=[
+
+                bug.bug_id
+
+                for bug
+
+                in knowledge.similar_bugs
+
+            ],
+
+            root_causes=
+            knowledge.root_causes,
+
+            affected_modules=
+            knowledge.affected_modules,
+
+            risk_areas=
+            knowledge.risk_areas
 
         )
 

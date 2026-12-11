@@ -1,32 +1,39 @@
-from pydantic import BaseModel, Field
+from pydantic import (
+    BaseModel,
+    Field
+)
+
 from typing import List
 
 
-class ExplorerSection(BaseModel):
+class ExplorerInsight(
+    BaseModel
+):
 
-    title: str
+    representative_bug: str
 
-    artifact_ids: List[str]
-
-
-class ExplorerInsight(BaseModel):
-
-    recurring_patterns: List[str] = Field(
+    affected_modules: List[
+        str
+    ] = Field(
         default_factory=list
     )
 
-    affected_modules: List[str] = Field(
+    risk_areas: List[
+        str
+    ] = Field(
         default_factory=list
     )
 
-    risk_areas: List[str] = Field(
+    recurring_patterns: List[
+        str
+    ] = Field(
         default_factory=list
     )
 
-    representative_bug: str = ""
 
-
-class ExplorerResponse(BaseModel):
+class ExplorerResponse(
+    BaseModel
+):
 
     query: str
 
@@ -37,11 +44,3 @@ class ExplorerResponse(BaseModel):
     regression_count: int
 
     insight: ExplorerInsight
-
-    sections: List[
-        ExplorerSection
-    ] = Field(
-        default_factory=list
-    )
-
-    summary: str

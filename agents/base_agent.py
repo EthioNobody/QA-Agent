@@ -1,6 +1,8 @@
 import json
 
-from services.ollama_service import ask
+from services.ollama_service import (
+    ask
+)
 
 from services.file_service import (
     load_prompt,
@@ -16,55 +18,104 @@ class BaseAgent:
 
     prompt_file = ""
 
+    def __init__(
+        self,
+        prompt_file: str = ""
+    ):
+
+        if prompt_file:
+
+            self.prompt_file = (
+                prompt_file
+            )
+
+    #
+    # Prompt Construction
+    #
+
     def build_prompt(
         self,
         **kwargs
     ):
 
-        rules = load_qa_rules()
+        rules = (
+            load_qa_rules()
+        )
 
-        prompt = (
-            rules
-            + "\n\n"
-            + load_prompt(
+        prompt_template = (
+            load_prompt(
                 self.prompt_file
             )
         )
 
+        prompt = (
+
+            rules
+
+            + "\n\n"
+
+            + prompt_template
+
+        )
+
         for key, value in kwargs.items():
+
+            #
+            # Pydantic model
+            #
+
+            if hasattr(
+                value,
+                "model_dump"
+            ):
+
+                value = (
+                    value
+                    .model_dump()
+                )
+
+            #
+            # Serialize
+            #
 
             if not isinstance(
                 value,
                 str
             ):
 
-                if hasattr(
-                    value,
-                    "model_dump"
-                ):
-                    value = (
-                        value.model_dump()
-                    )
-
                 value = json.dumps(
+
                     value,
-                    indent=2
+
+                    indent=2,
+
+                    ensure_ascii=False
+
                 )
 
             prompt = prompt.replace(
+
                 f"{{{key}}}",
+
                 value
+
             )
 
         return prompt
 
-    def invoke(
+    #
+    # Raw LLM
+    #
+
+    def ask(
         self,
         **kwargs
     ):
 
-        prompt = self.build_prompt(
-            **kwargs
+        prompt = (
+            self.build_prompt(
+                **kwargs
+            )
         )
 
         response = ask(
@@ -83,6 +134,23 @@ class BaseAgent:
             "\n==========================\n"
         )
 
+        return response
+
+    #
+    # JSON Invocation
+    #
+
+    def invoke(
+        self,
+        **kwargs
+    ):
+
+        response = (
+            self.ask(
+                **kwargs
+            )
+        )
+
         try:
 
             return extract_json(
@@ -91,34 +159,78 @@ class BaseAgent:
 
         except Exception:
 
-            print(
-                "\nAttempting JSON repair...\n"
+            return self._repair_json(
+                response
             )
 
-            repair_prompt = f"""
-The following JSON is invalid.
+    #
+    # JSON Repair
+    #
+
+    def _repair_json(
+        self,
+        invalid_response: str
+    ):
+
+        print(
+            "\nAttempting JSON repair...\n"
+        )
+
+        repair_prompt = f"""
+The following output contains invalid JSON.
 
 Return ONLY valid JSON.
 
-{response}
+{invalid_response}
 """
 
-            fixed = ask(
-                repair_prompt
-            )
+        repaired = ask(
+            repair_prompt
+        )
 
-            print(
-                "\n=== REPAIRED RESPONSE ===\n"
-            )
+        print(
+            "\n=== REPAIRED RESPONSE ===\n"
+        )
 
-            print(
-                fixed
-            )
+        print(
+            repaired
+        )
 
-            print(
-                "\n========================\n"
-            )
+        print(
+            "\n=========================\n"
+        )
 
-            return extract_json(
-                fixed
-            )
+        return extract_json(
+            repaired
+        )
+
+    #
+    # Future Compatibility
+    #
+
+    def invoke_json(
+        self,
+        **kwargs
+    ):
+
+        return self.invoke(
+            **kwargs
+        )
+
+    #
+    # Health Check
+    #
+
+    def info(
+        self
+    ):
+
+        return {
+
+            "agent":
+                self.__class__.__name__,
+
+            "prompt_file":
+                self.prompt_file
+
+        }

@@ -1,0 +1,43 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "Are units automatically deactivated when their parent department is deactivated?",
+    "What happens to units when a parent department is deleted?",
+    "Are there restrictions on hierarchy depth (e.g., maximum levels)?"
+  ],
+  "assumptions": [
+    "Units inherit the status of their parent department when created",
+    "Hierarchy is strictly tree-like with no cycles",
+    "Admins have full permissions to manage departments and units"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior for units",
+    "Duplicate prevention for units",
+    "Policy for handling units when parent department is deleted"
+  ],
+  "risks": [
+    {
+      "description": "Units may inherit inconsistent statuses if parent-child propagation logic is flawed",
+      "severity": "Medium"
+    },
+    {
+      "description": "Orphaned units could exist if parent department deletion isn't properly handled",
+      "severity": "Medium"
+    },
+    {
+      "description": "Data integrity violations if units are created under inactive departments",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Positive: Create active department \u2192 create active unit",
+    "Negative: Create unit under inactive department",
+    "Boundary: Test maximum hierarchy depth (e.g., 5 levels)",
+    "Security: Verify only admins can modify department/unit status",
+    "Data Integrity: Validate referential integrity on department deletion",
+    "Concurrency: Simultaneous status changes to parent department",
+    "Hierarchy: Test cascading activation/deactivation propagation"
+  ],
+  "testability_score": 75,
+  "overall_risk": "Medium"
+}

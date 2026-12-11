@@ -1,0 +1,31 @@
+{
+  "bug_id": "BUG-6ED8B34E",
+  "bug_type": "Hierarchy",
+  "title": "Child Record Remains Active After Parent Deactivation",
+  "module": "Data Management Module",
+  "severity": "High",
+  "priority": "High",
+  "summary": "A child record remains active even after its parent record is deactivated, violating hierarchical status consistency rules.",
+  "preconditions": [
+    "Parent record is created and activated",
+    "Child record is created under the parent"
+  ],
+  "steps_to_reproduce": [
+    "Log in as an administrator",
+    "Create a parent record with status 'Active'",
+    "Create a child record under the parent",
+    "Deactivate the parent record",
+    "Verify child record status"
+  ],
+  "expected_result": "Child record status should automatically update to 'Inactive' when parent is deactivated",
+  "actual_result": "Child record remains 'Active' despite parent being deactivated",
+  "root_cause_hypothesis": [
+    "Missing cascading deactivation logic in parent-child relationship",
+    "Status propagation validation not enforced during parent state changes"
+  ],
+  "affected_areas": [
+    "Data integrity",
+    "Workflow processes",
+    "Hierarchy validation rules"
+  ]
+}

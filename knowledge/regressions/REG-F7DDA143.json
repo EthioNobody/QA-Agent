@@ -1,0 +1,50 @@
+{
+  "regression_id": "REG-F7DDA143",
+  "bug_id": "BUG-73710D24",
+  "risk_areas": [
+    "Customer Data Integrity",
+    "Customer Management",
+    "Data Deduplication Processes",
+    "Data Integrity",
+    "Reporting Accuracy"
+  ],
+  "affected_modules": [
+    "Customer Management"
+  ],
+  "related_bug_patterns": [
+    "BUG-4C4EE69B",
+    "BUG-73710D24"
+  ],
+  "regression_tests": [
+    {
+      "title": "Validate Parent-Child Relationship Enforcement During Child Creation",
+      "priority": "High",
+      "reason": "Prevents orphaned records by ensuring valid parent existence before allowing child creation"
+    },
+    {
+      "title": "Test Cascading Deactivation on Parent Records",
+      "priority": "High",
+      "reason": "Verifies status propagation constraints to avoid orphaned children after parent deactivation"
+    },
+    {
+      "title": "Check Duplicate Customer Record Prevention",
+      "priority": "High",
+      "reason": "Addresses recurring duplicate creation issues in Customer Management"
+    },
+    {
+      "title": "Validate API Endpoint Referential Integrity Constraints",
+      "priority": "Medium",
+      "reason": "Ensures data persistence layer enforces parent-child relationships during API operations"
+    },
+    {
+      "title": "Test Concurrency Scenarios for Child Record Creation",
+      "priority": "Medium",
+      "reason": "Prevents race conditions that may allow orphaned records under concurrent operations"
+    },
+    {
+      "title": "Verify Status Propagation for Inactive Parent Records",
+      "priority": "High",
+      "reason": "Prevents orphaned children by enforcing status consistency across parent-child relationships"
+    }
+  ]
+}

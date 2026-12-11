@@ -1,20 +1,29 @@
-import json
 from pathlib import Path
+import json
 
 
 class Repository:
 
+    # ==================================================
+    # CORE LOADERS
+    # ==================================================
+
     @staticmethod
-    def _load_folder(folder):
+    def load_directory(
+        directory: str
+    ):
 
-        results = []
-
-        path = Path(folder)
+        path = Path(directory)
 
         if not path.exists():
-            return results
 
-        for file in path.glob("*.json"):
+            return []
+
+        records = []
+
+        for file in path.glob(
+            "*.json"
+        ):
 
             try:
 
@@ -23,283 +32,414 @@ class Repository:
                     encoding="utf-8"
                 ) as f:
 
-                    results.append(
+                    records.append(
                         json.load(f)
                     )
 
-            except Exception as e:
+            except Exception as exc:
 
                 print(
-                    f"Failed to load {file}: {e}"
+                    f"Failed loading: {file}"
                 )
 
-        return results
+                print(exc)
 
-    # =========================
-    # LOADERS
-    # =========================
+        return records
 
     @staticmethod
-    def load_bugs():
+    def _load_directory(
+        directory: str
+    ):
 
-        return Repository._load_folder(
-            "knowledge/bugs"
+        return Repository.load_directory(
+            directory
+        )
+
+    # ==================================================
+    # KNOWLEDGE STORES
+    # ==================================================
+
+    @staticmethod
+    def load_requirements():
+
+        return Repository.load_directory(
+            "knowledge/requirements"
         )
 
     @staticmethod
     def load_testcases():
 
-        return Repository._load_folder(
+        return Repository.load_directory(
             "knowledge/testcases"
+        )
+
+    @staticmethod
+    def load_bugs():
+
+        return Repository.load_directory(
+            "knowledge/bugs"
         )
 
     @staticmethod
     def load_regressions():
 
-        return Repository._load_folder(
+        return Repository.load_directory(
             "knowledge/regressions"
         )
 
-    # =========================
-    # LOOKUPS
-    # =========================
+    @staticmethod
+    def load_releases():
+
+        return Repository.load_directory(
+            "knowledge/releases"
+        )
+
+    # ==================================================
+    # AGGREGATION
+    # ==================================================
 
     @staticmethod
-    def get_bug_by_id(
-        bug_id: str
-    ):
+    def load_all_artifacts():
 
-        for bug in Repository.load_bugs():
+        return {
 
-            if (
-                bug.get(
-                    "bug_id"
+            "requirements":
+                Repository.load_requirements(),
+
+            "testcases":
+                Repository.load_testcases(),
+
+            "bugs":
+                Repository.load_bugs(),
+
+            "regressions":
+                Repository.load_regressions(),
+
+            "releases":
+                Repository.load_releases()
+
+        }
+
+    @staticmethod
+    def all_artifacts_flat():
+
+        items = []
+
+        collections = {
+
+            "Requirement":
+                Repository.load_requirements(),
+
+            "TestSuite":
+                Repository.load_testcases(),
+
+            "Bug":
+                Repository.load_bugs(),
+
+            "Regression":
+                Repository.load_regressions()
+
+        }
+
+        for artifact_type, records in collections.items():
+
+            for record in records:
+
+                items.append(
+
+                    {
+                        "artifact_type":
+                            artifact_type,
+
+                        "data":
+                            record
+                    }
+
                 )
-                == bug_id
-            ):
 
-                return bug
+        return items
 
-        return None
-
-    # =========================
-    # BUG FILTERS
-    # =========================
-
-    @staticmethod
-    def find_bugs_by_type(
-        bug_type: str
-    ):
-
-        return [
-
-            bug
-
-            for bug in Repository.load_bugs()
-
-            if bug.get(
-                "bug_type",
-                ""
-            ).lower()
-
-            == bug_type.lower()
-
-        ]
-
-    @staticmethod
-    def find_bugs_by_module(
-        module: str
-    ):
-
-        return [
-
-            bug
-
-            for bug in Repository.load_bugs()
-
-            if module.lower()
-
-            in bug.get(
-                "module",
-                ""
-            ).lower()
-
-        ]
-
-    # =========================
-    # KNOWLEDGE RETRIEVAL
-    # =========================
-
-    @staticmethod
-    def get_related_bugs(
-        bug
-    ):
-
-        current_bug_id = bug.get(
-            "bug_id"
-        )
-
-        bug_type = bug.get(
-            "bug_type",
-            ""
-        )
-
-        module = bug.get(
-            "module",
-            ""
-        )
-
-        results = []
-
-        results.extend(
-            Repository.find_bugs_by_type(
-                bug_type
-            )
-        )
-
-        results.extend(
-            Repository.find_bugs_by_module(
-                module
-            )
-        )
-
-        unique = {}
-
-        for item in results:
-
-            bug_id = item.get(
-                "bug_id"
-            )
-
-            if not bug_id:
-                continue
-
-            if (
-                bug_id
-                == current_bug_id
-            ):
-                continue
-
-            dedupe_key = (
-
-                item.get(
-                    "title",
-                    ""
-                ).lower(),
-
-                item.get(
-                    "bug_type",
-                    ""
-                ).lower()
-
-            )
-
-            if (
-                dedupe_key
-                not in unique
-            ):
-
-                unique[
-                    dedupe_key
-                ] = item
-
-        return list(
-            unique.values()
-        )
-
-    # =========================
+    # ==================================================
     # SEARCH
-    # =========================
-
-    @staticmethod
-    def search_bugs(
-        query: str
-    ):
-
-        query = query.lower()
-
-        matches = []
-
-        for bug in Repository.load_bugs():
-
-            searchable = str(
-                bug
-            ).lower()
-
-            if query in searchable:
-
-                matches.append(
-                    bug
-                )
-
-        return matches
-
-    @staticmethod
-    def search_testcases(
-        query: str
-    ):
-
-        query = query.lower()
-
-        matches = []
-
-        for suite in Repository.load_testcases():
-
-            searchable = str(
-                suite
-            ).lower()
-
-            if query in searchable:
-
-                matches.append(
-                    suite
-                )
-
-        return matches
-
-    @staticmethod
-    def search_regressions(
-        query: str
-    ):
-
-        query = query.lower()
-
-        matches = []
-
-        for regression in Repository.load_regressions():
-
-            searchable = str(
-                regression
-            ).lower()
-
-            if query in searchable:
-
-                matches.append(
-                    regression
-                )
-
-        return matches
+    # ==================================================
 
     @staticmethod
     def search_all(
         query: str
     ):
 
+        if not query:
+
+            return []
+
+        query = query.lower()
+
+        matches = []
+
+        for artifact in (
+            Repository.all_artifacts_flat()
+        ):
+
+            text = str(
+                artifact["data"]
+            ).lower()
+
+            if query in text:
+
+                matches.append(
+                    artifact
+                )
+
+        return matches
+
+    # ==================================================
+    # BUG LOOKUPS
+    # ==================================================
+
+    @staticmethod
+    def get_bug_by_id(
+        bug_id: str
+    ):
+
+        for bug in (
+            Repository.load_bugs()
+        ):
+
+            if (
+
+                bug.get(
+                    "bug_id"
+                )
+
+                ==
+
+                bug_id
+
+            ):
+
+                return bug
+
+        return None
+
+    # ==================================================
+    # TESTSUITE LOOKUPS
+    # ==================================================
+
+    @staticmethod
+    def get_test_suite_by_id(
+        suite_id: str
+    ):
+
+        for suite in (
+            Repository.load_testcases()
+        ):
+
+            if (
+
+                suite.get(
+                    "suite_id"
+                )
+
+                ==
+
+                suite_id
+
+            ):
+
+                return suite
+
+        return None
+
+    # ==================================================
+    # REGRESSION LOOKUPS
+    # ==================================================
+
+    @staticmethod
+    def get_regression_by_id(
+        regression_id: str
+    ):
+
+        for regression in (
+            Repository.load_regressions()
+        ):
+
+            if (
+
+                regression.get(
+                    "regression_id"
+                )
+
+                ==
+
+                regression_id
+
+            ):
+
+                return regression
+
+        return None
+
+    # ==================================================
+    # GENERIC LOOKUP
+    # ==================================================
+
+    @staticmethod
+    def get_artifact(
+        artifact_id: str
+    ):
+
+        artifact = (
+
+            Repository
+            .get_bug_by_id(
+                artifact_id
+            )
+
+        )
+
+        if artifact:
+
+            return {
+
+                "artifact_type":
+                    "Bug",
+
+                "data":
+                    artifact
+            }
+
+        artifact = (
+
+            Repository
+            .get_test_suite_by_id(
+                artifact_id
+            )
+
+        )
+
+        if artifact:
+
+            return {
+
+                "artifact_type":
+                    "TestSuite",
+
+                "data":
+                    artifact
+            }
+
+        artifact = (
+
+            Repository
+            .get_regression_by_id(
+                artifact_id
+            )
+
+        )
+
+        if artifact:
+
+            return {
+
+                "artifact_type":
+                    "Regression",
+
+                "data":
+                    artifact
+            }
+
+        return None
+
+    # ==================================================
+    # TITLES
+    # ==================================================
+
+    @staticmethod
+    def get_artifact_title(
+        item: dict
+    ):
+
+        return (
+
+            item.get(
+                "title"
+            )
+
+            or
+
+            item.get(
+                "feature_name"
+            )
+
+            or
+
+            item.get(
+                "bug_id"
+            )
+
+            or
+
+            item.get(
+                "suite_id"
+            )
+
+            or
+
+            item.get(
+                "regression_id"
+            )
+
+            or
+
+            "Unknown"
+
+        )
+
+    # ==================================================
+    # HEALTH
+    # ==================================================
+
+    @staticmethod
+    def repository_health():
+
         return {
 
-            "bugs":
-                Repository.search_bugs(
-                    query
+            "requirements":
+                len(
+                    Repository
+                    .load_requirements()
                 ),
 
             "testcases":
-                Repository.search_testcases(
-                    query
+                len(
+                    Repository
+                    .load_testcases()
+                ),
+
+            "bugs":
+                len(
+                    Repository
+                    .load_bugs()
                 ),
 
             "regressions":
-                Repository.search_regressions(
-                    query
+                len(
+                    Repository
+                    .load_regressions()
+                ),
+
+            "releases":
+                len(
+                    Repository
+                    .load_releases()
                 )
 
         }
+
+    @staticmethod
+    def repository_stats():
+
+        return (
+            Repository
+            .repository_health()
+        )

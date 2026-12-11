@@ -1,0 +1,38 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "Are units allowed to have their own active/inactive status or only inherit from departments?",
+    "What defines a 'valid hierarchy' (e.g., maximum depth, allowed structures)?",
+    "How are units handled when their parent department is deactivated or deleted?"
+  ],
+  "assumptions": [
+    "Units do not have independent active/inactive status and inherit from departments",
+    "Hierarchy depth is not restricted unless explicitly defined",
+    "Referential integrity is enforced to prevent orphaned units"
+  ],
+  "missing_requirements": [
+    "Cascading activation/deactivation behavior for units when parent department status changes",
+    "Duplicate prevention for departments and units",
+    "Orphan record prevention mechanisms",
+    "Explicit rules for creating units under inactive departments"
+  ],
+  "risks": [
+    {
+      "description": "Data integrity risks due to parent-child relationships and status inheritance",
+      "severity": "High"
+    },
+    {
+      "description": "Potential for inconsistent states if hierarchy validation is incomplete",
+      "severity": "Medium"
+    }
+  ],
+  "suggested_test_areas": [
+    "Hierarchy validation (parent-child status combinations)",
+    "Data integrity (duplicate prevention, orphan records)",
+    "Authorization (admin permissions for creation)",
+    "Cascading status propagation",
+    "Error handling for invalid parent references"
+  ],
+  "testability_score": 75,
+  "overall_risk": "High"
+}

@@ -1,0 +1,61 @@
+{
+  "regression_id": "REG-488BB50C",
+  "bug_id": "BUG-6ED8B34E",
+  "risk_areas": [
+    "Data Integrity",
+    "Hierarchy Validation",
+    "Status Propagation",
+    "Parent-Child Relationship Enforcement"
+  ],
+  "affected_modules": [
+    "Data Management Module",
+    "Hierarchy Management",
+    "Subsector Management"
+  ],
+  "related_bug_patterns": [
+    "BUG-1D38BA0D",
+    "BUG-F1E22536",
+    "BUG-412",
+    "BUG-890",
+    "BUG-9D9B1356",
+    "BUG-E8EE2068",
+    "BUG-FE775A9D"
+  ],
+  "regression_tests": [
+    {
+      "title": "Cascading Deactivation Validation",
+      "priority": "High",
+      "reason": "Verifies child record status updates when parent is deactivated (root cause: missing cascading deactivation logic)"
+    },
+    {
+      "title": "Inactive Parent Child Creation Block",
+      "priority": "High",
+      "reason": "Ensures child creation is blocked under inactive parent (pattern: status propagation validation failures)"
+    },
+    {
+      "title": "Status Propagation During Parent Activation",
+      "priority": "High",
+      "reason": "Validates cascading activation behavior (related to BUG-1F23E9BC)"
+    },
+    {
+      "title": "Orphan Record Prevention",
+      "priority": "High",
+      "reason": "Checks for orphaned records after parent deletion (pattern: parent-child relationship enforcement failures)"
+    },
+    {
+      "title": "Parent Status Change Propagation",
+      "priority": "High",
+      "reason": "Verifies status updates propagate correctly during parent state changes (root cause: status propagation validation not enforced)"
+    },
+    {
+      "title": "Child Creation Under Inactive Parent",
+      "priority": "High",
+      "reason": "Tests validation for creating children under inactive parents (pattern: missing validation checks for parent status)"
+    },
+    {
+      "title": "Hierarchy Integrity During Bulk Operations",
+      "priority": "High",
+      "reason": "Ensures status propagation constraints are enforced in API endpoints (root cause: hierarchy integrity checks not enforced in business rules)"
+    }
+  ]
+}

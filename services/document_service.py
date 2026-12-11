@@ -1,17 +1,34 @@
 from pathlib import Path
 
+from docx import Document
+
 
 class DocumentService:
 
     @staticmethod
-    def load_text(
-        path: str
-    ) -> str:
+    def read(
+        filename: str,
+        content: bytes
+    ):
 
-        file = Path(
-            path
+        extension = (
+
+            Path(filename)
+            .suffix
+            .lower()
+
         )
 
-        return file.read_text(
-            encoding="utf-8"
+        if extension == ".txt":
+
+            return (
+
+                content.decode(
+                    "utf-8"
+                )
+
+            )
+
+        raise ValueError(
+            f"Unsupported file: {extension}"
         )

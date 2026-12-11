@@ -1,0 +1,40 @@
+{
+  "feature_name": "Department and Unit Management",
+  "ambiguities": [
+    "Unclear if units can exist under inactive departments",
+    "Unclear status inheritance rules for units",
+    "Unclear handling of hierarchy cycles"
+  ],
+  "assumptions": [
+    "Units cannot be created under inactive departments",
+    "Hierarchy enforces tree structure (no cycles)",
+    "Referential integrity is enforced on department-unit relationships"
+  ],
+  "missing_requirements": [
+    "Cascading behavior for department status changes",
+    "Concurrency handling for department/unit creation",
+    "Security roles for department/unit management",
+    "Error handling for invalid hierarchy operations"
+  ],
+  "risks": [
+    {
+      "description": "Potential for orphaned units if department deletion isn't cascaded",
+      "severity": "Medium"
+    },
+    {
+      "description": "Status inconsistency if units are not automatically marked inactive when parent department is deactivated",
+      "severity": "High"
+    }
+  ],
+  "suggested_test_areas": [
+    "Positive: Create active department with active unit",
+    "Negative: Create unit under inactive department",
+    "Boundary: Maximum units per department",
+    "Security: Admin vs. non-admin creation permissions",
+    "Hierarchy: Parent-child status propagation",
+    "Concurrency: Simultaneous department/unit creation",
+    "Data Persistence: Verify department-unit relationships"
+  ],
+  "testability_score": 65,
+  "overall_risk": "High"
+}
